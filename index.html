@@ -18,7 +18,7 @@
             <link itemprop="image" href="https://mcstaging.centraloeste.com.ar/media/catalog/product/cache/426d4d8ddc8e88a582fa97d890eba748/s/e/serum_capilar_dove_oleo_bond_intense_repair_x110ml_2024-12-06_14-28-07.png">
         <!--
 /**
- * Copyright © Magento, Inc. All rights reserved.
+ * Copyright Magento, Inc. All rights reserved.
  * See COPYING.txt for license details.
  */
 -->
@@ -332,30 +332,35 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 
    const isMobile = window.matchMedia("(max-width: 768px)").matches;
   
-    btn_m_pago.addEventListener("click", ()=>{
-      container_modal.classList.remove('ocultar');
+    if (btn_m_pago) {
+      btn_m_pago.addEventListener("click", ()=>{
+        container_modal.classList.remove('ocultar');
 
-      titulo_header.innerHTML = "M&#233;todos de pago";
-      class_link_modal.innerHTML= "Ir a m&#233;todos de pago";
-      class_link_modal.href = "https://www.centraloeste.com.ar/metodos-de-pago";
-      class_img_modal.src = isMobile ? mobileImages.pago : desktopImages.pago;
-    })
+        titulo_header.innerHTML = "M&#233;todos de pago";
+        class_link_modal.innerHTML= "Ir a m&#233;todos de pago";
+        class_link_modal.href = "https://www.centraloeste.com.ar/metodos-de-pago";
+        class_img_modal.src = isMobile ? mobileImages.pago : desktopImages.pago;
+      })
+    }
 
-    btn_m_envio.addEventListener("click", ()=>{
-      container_modal.classList.remove('ocultar');
+    if (btn_m_envio) {
+      btn_m_envio.addEventListener("click", ()=>{
+        container_modal.classList.remove('ocultar');
 
-      titulo_header.innerHTML = "M&#233;todos de env&#237;o";
-      class_link_modal.innerHTML= "Ir a calculador de envios";
-      class_link_modal.href= "https://www.centraloeste.com.ar/envios";
-      class_img_modal.src = isMobile ? mobileImages.envio : desktopImages.envio;
-    })
+        titulo_header.innerHTML = "M&#233;todos de env&#237;o";
+        class_link_modal.innerHTML= "Ir a calculador de envios";
+        class_link_modal.href= "https://www.centraloeste.com.ar/envios";
+        class_img_modal.src = isMobile ? mobileImages.envio : desktopImages.envio;
+      })
+    }
   
-    btn_cerrar.addEventListener("click", ()=>{
-      container_modal.classList.add('ocultar');
-    })
+    if (btn_cerrar) {
+      btn_cerrar.addEventListener("click", ()=>{
+        container_modal.classList.add('ocultar');
+      })
+    }
   
   </script></div></div>    </div></div>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
-
