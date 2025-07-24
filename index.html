@@ -594,12 +594,183 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         text-align: center;
     }
 }
+
+/* Mobile sticky container styles */
+.mobile-sticky-product-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    padding: 15px;
+    z-index: 999;
+    transform: translateY(100%);
+    transition: transform 0.3s ease-in-out;
+    display: none;
+}
+
+.mobile-sticky-product-container.show {
+    transform: translateY(0);
+}
+
+.mobile-sticky-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 15px;
+    align-items: center;
+}
+
+.mobile-sticky-image {
+    grid-row: 1 / 3;
+    width: 80px;
+    height: 80px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    justify-self: start;
+}
+
+.mobile-sticky-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mobile-sticky-price {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    text-align: right;
+}
+
+.mobile-sticky-current-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+    margin: 0;
+}
+
+.mobile-sticky-old-price {
+    font-size: 14px;
+    color: #999;
+    text-decoration: line-through;
+    margin: 0;
+}
+
+.mobile-sticky-discount {
+    font-size: 12px;
+    color: #e74c3c;
+    font-weight: bold;
+    margin: 0;
+}
+
+.mobile-sticky-quantity {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-self: start;
+}
+
+.mobile-sticky-quantity-label {
+    font-size: 12px;
+    color: #666;
+    margin: 0 0 5px 0;
+}
+
+.mobile-sticky-quantity-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.mobile-sticky-quantity-select {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 25px 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    appearance: none;
+    min-width: 60px;
+    text-align: center;
+}
+
+.mobile-sticky-quantity-select:focus {
+    outline: none;
+    border-color: #4a606f;
+}
+
+.mobile-sticky-quantity-dropdown::after {
+    content: '▲';
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: #666;
+    pointer-events: none;
+}
+
+.mobile-sticky-quantity-input {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 14px;
+    min-width: 60px;
+    text-align: center;
+    display: none;
+}
+
+.mobile-sticky-quantity-input:focus {
+    outline: none;
+    border-color: #4a606f;
+}
+
+.mobile-sticky-add-to-cart {
+    grid-column: 2;
+    grid-row: 2;
+    background: #4a606f;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+    justify-self: end;
+    width: 100%;
+    max-width: 140px;
+}
+
+.mobile-sticky-add-to-cart:hover {
+    background: #678499;
+}
+
+@media (min-width: 769px) {
+    .mobile-sticky-product-container {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-sticky-product-container {
+        display: block;
+    }
+}
 </style>
 
 <script>
 (function() {
     let stickyContainer;
+    let mobileStickyContainer;
     let isVisible = false;
+    let isMobileVisible = false;
     let originalQtyInput;
     let originalForm;
     
@@ -666,6 +837,67 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         
         // Set up event listeners
         setupEventListeners();
+    }
+    
+    function createMobileStickyContainer() {
+        // Extract product information from existing elements
+        const productName = document.querySelector('[data-ui-id="page-title-wrapper"]')?.textContent?.trim() || '';
+        const specialPrice = document.querySelector('.special-price .price')?.textContent?.trim() || '';
+        const oldPrice = document.querySelector('.old-price .price')?.textContent?.trim() || '';
+        const discount = document.querySelector('.special-price-discount')?.textContent?.trim() || '';
+        
+        // Get product image
+        const productImageElement = document.querySelector('.fotorama__stage__frame.fotorama__active .fotorama__img');
+        const productImageSrc = productImageElement ? productImageElement.src : '';
+        const productImageAlt = productImageElement ? productImageElement.alt : '';
+        
+        // Get original form and quantity input references
+        originalForm = document.getElementById('product_addtocart_form');
+        originalQtyInput = document.getElementById('qty');
+        
+        // Create mobile sticky container
+        mobileStickyContainer = document.createElement('div');
+        mobileStickyContainer.className = 'mobile-sticky-product-container';
+        mobileStickyContainer.innerHTML = `
+            <div class="mobile-sticky-grid">
+                ${productImageSrc ? `<div class="mobile-sticky-image">
+                    <img src="${productImageSrc}" alt="${productImageAlt}" loading="lazy">
+                </div>` : ''}
+                
+                <div class="mobile-sticky-price">
+                    ${specialPrice ? `<p class="mobile-sticky-current-price">${specialPrice}</p>` : ''}
+                    ${oldPrice ? `<p class="mobile-sticky-old-price">${oldPrice}</p>` : ''}
+                    ${discount ? `<p class="mobile-sticky-discount">${discount}</p>` : ''}
+                </div>
+                
+                <div class="mobile-sticky-quantity">
+                    <span class="mobile-sticky-quantity-label">Cantidad:</span>
+                    <div class="mobile-sticky-quantity-dropdown">
+                        <select class="mobile-sticky-quantity-select">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="+10">+10</option>
+                        </select>
+                        <input type="number" class="mobile-sticky-quantity-input" min="11" max="10000" placeholder="Cantidad">
+                    </div>
+                </div>
+                
+                <button type="button" class="mobile-sticky-add-to-cart">Agregar al carrito</button>
+            </div>
+        `;
+        
+        document.body.appendChild(mobileStickyContainer);
+        
+        // Set up event listeners for mobile
+        setupMobileEventListeners();
     }
     
     function setupEventListeners() {
@@ -756,16 +988,118 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         }
     }
     
+    function setupMobileEventListeners() {
+        const quantitySelect = mobileStickyContainer.querySelector('.mobile-sticky-quantity-select');
+        const quantityInput = mobileStickyContainer.querySelector('.mobile-sticky-quantity-input');
+        const addToCartBtn = mobileStickyContainer.querySelector('.mobile-sticky-add-to-cart');
+        
+        // Handle dropdown changes
+        quantitySelect.addEventListener('change', function() {
+            if (this.value === '+10') {
+                this.style.display = 'none';
+                quantityInput.style.display = 'block';
+                quantityInput.focus();
+                quantityInput.value = '11';
+                if (originalQtyInput) originalQtyInput.value = '11';
+            } else {
+                if (originalQtyInput) originalQtyInput.value = this.value;
+            }
+        });
+        
+        // Handle custom input changes
+        quantityInput.addEventListener('input', function() {
+            let value = parseInt(this.value) || 11;
+            if (value < 11) value = 11;
+            if (value > 10000) value = 10000;
+            this.value = value;
+            if (originalQtyInput) originalQtyInput.value = value;
+        });
+        
+        // Handle clicking outside or blur to go back to dropdown
+        quantityInput.addEventListener('blur', function() {
+            const value = parseInt(this.value) || 11;
+            if (value <= 10) {
+                quantitySelect.value = value.toString();
+                quantitySelect.style.display = 'block';
+                this.style.display = 'none';
+            }
+        });
+        
+        // Add to cart
+        addToCartBtn.addEventListener('click', function() {
+            if (originalForm) {
+                // Sync quantity before submitting
+                if (originalQtyInput) {
+                    const currentValue = quantitySelect.style.display === 'none' 
+                        ? quantityInput.value 
+                        : quantitySelect.value;
+                    originalQtyInput.value = currentValue;
+                }
+                
+                // Trigger the original form submission
+                const originalAddToCartBtn = document.getElementById('product-addtocart-button');
+                if (originalAddToCartBtn) {
+                    originalAddToCartBtn.click();
+                }
+            }
+        });
+        
+        // Sync with original quantity input changes
+        if (originalQtyInput) {
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'attributes' && mutation.attributeName === 'value') {
+                        syncMobileQuantityFromOriginal();
+                    }
+                });
+            });
+            
+            observer.observe(originalQtyInput, { attributes: true });
+            
+            originalQtyInput.addEventListener('input', function() {
+                syncMobileQuantityFromOriginal();
+            });
+        }
+        
+        function syncMobileQuantityFromOriginal() {
+            const originalValue = parseInt(originalQtyInput.value) || 1;
+            if (originalValue <= 10) {
+                quantitySelect.value = originalValue.toString();
+                quantitySelect.style.display = 'block';
+                quantityInput.style.display = 'none';
+            } else {
+                quantitySelect.value = '+10';
+                quantitySelect.style.display = 'none';
+                quantityInput.style.display = 'block';
+                quantityInput.value = originalValue;
+            }
+        }
+    }
+    
     function handleScroll() {
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
         const shouldShow = scrollTop > 100; // Show after scrolling 100px
         
-        if (shouldShow && !isVisible) {
-            stickyContainer.classList.add('show');
-            isVisible = true;
-        } else if (!shouldShow && isVisible) {
-            stickyContainer.classList.remove('show');
-            isVisible = false;
+        // Desktop sticky container
+        if (stickyContainer) {
+            if (shouldShow && !isVisible) {
+                stickyContainer.classList.add('show');
+                isVisible = true;
+            } else if (!shouldShow && isVisible) {
+                stickyContainer.classList.remove('show');
+                isVisible = false;
+            }
+        }
+        
+        // Mobile sticky container
+        if (mobileStickyContainer) {
+            if (shouldShow && !isMobileVisible) {
+                mobileStickyContainer.classList.add('show');
+                isMobileVisible = true;
+            } else if (!shouldShow && isMobileVisible) {
+                mobileStickyContainer.classList.remove('show');
+                isMobileVisible = false;
+            }
         }
     }
     
@@ -773,10 +1107,12 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function() {
             createStickyContainer();
+            createMobileStickyContainer();
             window.addEventListener('scroll', handleScroll);
         });
     } else {
         createStickyContainer();
+        createMobileStickyContainer();
         window.addEventListener('scroll', handleScroll);
     }
 })();
