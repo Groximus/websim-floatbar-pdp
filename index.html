@@ -552,8 +552,8 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 @media (max-width: 768px) {
     .sticky-product-container {
         flex-direction: column;
-        padding: 10px 15px;
-        gap: 10px;
+        padding: 15px;
+        gap: 12px;
     }
     
     .sticky-product-info {
@@ -571,7 +571,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         border-radius: 4px;
         overflow: hidden;
         border: 1px solid #e0e0e0;
-        margin: 0 auto;
+        flex-shrink: 0;
     }
     
     .sticky-mobile-image img {
@@ -580,46 +580,62 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         object-fit: cover;
     }
     
+    .sticky-product-actions {
+        width: 100%;
+        flex-direction: column;
+        gap: 12px;
+    }
+    
     .sticky-mobile-top-row {
         display: flex;
         width: 100%;
         justify-content: space-between;
-        align-items: flex-start;
+        align-items: center;
+        gap: 15px;
     }
     
-    .sticky-mobile-image-container {
-        width: 45%;
+    .sticky-mobile-bottom-row {
         display: flex;
-        justify-content: center;
-    }
-    
-    .sticky-mobile-price-container {
-        width: 45%;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
     }
     
     .sticky-price-container {
-        align-items: flex-start;
+        align-items: flex-end;
         margin-bottom: 0;
         order: unset;
+        flex: 1;
     }
     
     .sticky-quantity-container {
-        width: 45%;
-        justify-content: center;
+        width: 48%;
+        justify-content: flex-start;
     }
     
     .sticky-add-to-cart {
-        width: 45%;
+        width: 48%;
         margin-left: 0;
+        padding: 10px 16px;
+        font-size: 13px;
     }
     
     .sticky-product-name {
         white-space: normal;
         text-overflow: unset;
         text-align: center;
+    }
+    
+    .sticky-quantity-label {
+        font-size: 13px;
+        margin-right: 8px;
+    }
+    
+    .sticky-quantity-select {
+        min-width: 60px;
+        padding: 6px 24px 6px 8px;
+        font-size: 13px;
     }
 }
 </style>
@@ -661,17 +677,13 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             
             <div class="sticky-product-actions">
                 <div class="sticky-mobile-top-row">
-                    <div class="sticky-mobile-image-container">
-                        ${productImageSrc ? `<div class="sticky-product-image sticky-mobile-image">
-                            <img src="${productImageSrc}" alt="${productImageAlt}" loading="lazy">
-                        </div>` : ''}
-                    </div>
-                    <div class="sticky-mobile-price-container">
-                        <div class="sticky-price-container">
-                            ${specialPrice ? `<p class="sticky-current-price">${specialPrice}</p>` : ''}
-                            ${oldPrice ? `<p class="sticky-old-price">${oldPrice}</p>` : ''}
-                            ${discount ? `<p class="sticky-discount">${discount}</p>` : ''}
-                        </div>
+                    ${productImageSrc ? `<div class="sticky-product-image sticky-mobile-image">
+                        <img src="${productImageSrc}" alt="${productImageAlt}" loading="lazy">
+                    </div>` : ''}
+                    <div class="sticky-price-container">
+                        ${specialPrice ? `<p class="sticky-current-price">${specialPrice}</p>` : ''}
+                        ${oldPrice ? `<p class="sticky-old-price">${oldPrice}</p>` : ''}
+                        ${discount ? `<p class="sticky-discount">${discount}</p>` : ''}
                     </div>
                 </div>
                 
