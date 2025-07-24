@@ -557,59 +557,37 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     }
     
     .sticky-product-info {
-        display: none;
-    }
-    
-    .sticky-product-image {
-        display: none;
-    }
-    
-    .sticky-mobile-image {
-        display: block !important;
-        width: 60px;
-        height: 60px;
-        border-radius: 4px;
-        overflow: hidden;
-        border: 1px solid #e0e0e0;
-        flex-shrink: 0;
-    }
-    
-    .sticky-mobile-image img {
+        max-width: 100%;
+        align-items: center;
+        text-align: center;
         width: 100%;
-        height: 100%;
-        object-fit: cover;
+    }
+    
+    .sticky-product-name {
+        display: none;
     }
     
     .sticky-product-actions {
         width: 100%;
-        flex-direction: column;
-        gap: 10px;
-    }
-    
-    .sticky-mobile-top-row {
-        display: flex;
-        width: 100%;
         justify-content: space-between;
-        align-items: center;
-        gap: 25%;
+        flex-wrap: wrap;
     }
     
     .sticky-price-container {
-        align-items: flex-start;
-        margin-bottom: 0;
-        order: unset;
-        flex: 1;
+        width: 100%;
+        align-items: center;
+        margin-bottom: 10px;
+        order: -1;
     }
     
     .sticky-quantity-container {
         width: 45%;
-        justify-content: flex-start;
-        gap: 5px;
+        justify-content: center;
     }
     
     .sticky-add-to-cart {
         width: 45%;
-        margin-left: 0;
+        margin-left: 10px;
     }
     
     .sticky-product-name {
@@ -656,40 +634,33 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             </div>
             
             <div class="sticky-product-actions">
-                <div class="sticky-mobile-top-row">
-                    ${productImageSrc ? `<div class="sticky-product-image sticky-mobile-image">
-                        <img src="${productImageSrc}" alt="${productImageAlt}" loading="lazy">
-                    </div>` : ''}
-                    <div class="sticky-price-container">
-                        ${specialPrice ? `<p class="sticky-current-price">${specialPrice}</p>` : ''}
-                        ${oldPrice ? `<p class="sticky-old-price">${oldPrice}</p>` : ''}
-                        ${discount ? `<p class="sticky-discount">${discount}</p>` : ''}
+                <div class="sticky-price-container">
+                    ${specialPrice ? `<p class="sticky-current-price">${specialPrice}</p>` : ''}
+                    ${oldPrice ? `<p class="sticky-old-price">${oldPrice}</p>` : ''}
+                    ${discount ? `<p class="sticky-discount">${discount}</p>` : ''}
+                </div>
+                
+                <div class="sticky-quantity-container">
+                    <span class="sticky-quantity-label">Cantidad:</span>
+                    <div class="sticky-quantity-dropdown">
+                        <select class="sticky-quantity-select">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="+10">+10</option>
+                        </select>
+                        <input type="number" class="sticky-quantity-input" min="11" max="10000" placeholder="Cantidad">
                     </div>
                 </div>
                 
-                <div class="sticky-mobile-bottom-row">
-                    <div class="sticky-quantity-container">
-                        <span class="sticky-quantity-label">Cantidad:</span>
-                        <div class="sticky-quantity-dropdown">
-                            <select class="sticky-quantity-select">
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4">4</option>
-                                <option value="5">5</option>
-                                <option value="6">6</option>
-                                <option value="7">7</option>
-                                <option value="8">8</option>
-                                <option value="9">9</option>
-                                <option value="10">10</option>
-                                <option value="+10">+10</option>
-                            </select>
-                            <input type="number" class="sticky-quantity-input" min="11" max="10000" placeholder="Cantidad">
-                        </div>
-                    </div>
-                    
-                    <button type="button" class="sticky-add-to-cart">Agregar al carrito</button>
-                </div>
+                <button type="button" class="sticky-add-to-cart">Agregar al carrito</button>
             </div>
         `;
         
