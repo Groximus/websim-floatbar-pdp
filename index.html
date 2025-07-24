@@ -448,6 +448,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     display: flex;
     align-items: center;
     gap: 10px;
+    position: relative;
 }
 
 .sticky-quantity-label {
@@ -456,39 +457,53 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     margin: 0;
 }
 
-.sticky-quantity-controls {
-    display: flex;
-    align-items: center;
+.sticky-quantity-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.sticky-quantity-select {
+    background: #f5f5f5;
     border: 1px solid #ddd;
     border-radius: 4px;
-    overflow: hidden;
-}
-
-.sticky-qty-btn {
-    background: #f5f5f5;
-    border: none;
-    padding: 8px 12px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background-color 0.2s;
-}
-
-.sticky-qty-btn:hover {
-    background: #e0e0e0;
-}
-
-.sticky-qty-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.sticky-qty-input {
-    border: none;
-    text-align: center;
-    width: 50px;
-    padding: 8px 5px;
+    padding: 8px 30px 8px 12px;
     font-size: 14px;
+    cursor: pointer;
+    appearance: none;
+    min-width: 80px;
+    text-align: center;
+}
+
+.sticky-quantity-select:focus {
     outline: none;
+    border-color: #4a606f;
+}
+
+.sticky-quantity-dropdown::after {
+    content: '▲';
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: #666;
+    pointer-events: none;
+}
+
+.sticky-quantity-input {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 14px;
+    min-width: 80px;
+    text-align: center;
+    display: none;
+}
+
+.sticky-quantity-input:focus {
+    outline: none;
+    border-color: #4a606f;
 }
 
 .sticky-add-to-cart {
@@ -519,16 +534,36 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         max-width: 100%;
         align-items: center;
         text-align: center;
+        width: 100%;
     }
     
     .sticky-product-actions {
         width: 100%;
         justify-content: space-between;
+        flex-wrap: wrap;
+    }
+    
+    .sticky-price-container {
+        width: 100%;
+        align-items: center;
+        margin-bottom: 10px;
+        order: -1;
+    }
+    
+    .sticky-quantity-container {
+        width: 50%;
+        justify-content: center;
+    }
+    
+    .sticky-add-to-cart {
+        width: 50%;
+        margin-left: 10px;
     }
     
     .sticky-product-name {
         white-space: normal;
         text-overflow: unset;
+        text-align: center;
     }
 }
 </style>
@@ -568,10 +603,21 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                 
                 <div class="sticky-quantity-container">
                     <span class="sticky-quantity-label">Cantidad:</span>
-                    <div class="sticky-quantity-controls">
-                        <button type="button" class="sticky-qty-btn sticky-qty-decrease">-</button>
-                        <input type="number" class="sticky-qty-input" value="1" min="1" max="10000">
-                        <button type="button" class="sticky-qty-btn sticky-qty-increase">+</button>
+                    <div class="sticky-quantity-dropdown">
+                        <select class="sticky-quantity-select">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="+10">+10</option>
+                        </select>
+                        <input type="number" class="sticky-quantity-input" min="11" max="10000" placeholder="Cantidad">
                     </div>
                 </div>
                 
@@ -586,39 +632,40 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     }
     
     function setupEventListeners() {
-        const stickyQtyInput = stickyContainer.querySelector('.sticky-qty-input');
-        const decreaseBtn = stickyContainer.querySelector('.sticky-qty-decrease');
-        const increaseBtn = stickyContainer.querySelector('.sticky-qty-increase');
+        const quantitySelect = stickyContainer.querySelector('.sticky-quantity-select');
+        const quantityInput = stickyContainer.querySelector('.sticky-quantity-input');
         const addToCartBtn = stickyContainer.querySelector('.sticky-add-to-cart');
         
-        // Quantity controls
-        decreaseBtn.addEventListener('click', function() {
-            const currentValue = parseInt(stickyQtyInput.value) || 1;
-            if (currentValue > 1) {
-                const newValue = currentValue - 1;
-                stickyQtyInput.value = newValue;
-                if (originalQtyInput) originalQtyInput.value = newValue;
-                updateDecreaseButtonState();
+        // Handle dropdown changes
+        quantitySelect.addEventListener('change', function() {
+            if (this.value === '+10') {
+                this.style.display = 'none';
+                quantityInput.style.display = 'block';
+                quantityInput.focus();
+                quantityInput.value = '11';
+                if (originalQtyInput) originalQtyInput.value = '11';
+            } else {
+                if (originalQtyInput) originalQtyInput.value = this.value;
             }
         });
         
-        increaseBtn.addEventListener('click', function() {
-            const currentValue = parseInt(stickyQtyInput.value) || 1;
-            if (currentValue < 10000) {
-                const newValue = currentValue + 1;
-                stickyQtyInput.value = newValue;
-                if (originalQtyInput) originalQtyInput.value = newValue;
-                updateDecreaseButtonState();
-            }
-        });
-        
-        stickyQtyInput.addEventListener('input', function() {
-            let value = parseInt(this.value) || 1;
-            if (value < 1) value = 1;
+        // Handle custom input changes
+        quantityInput.addEventListener('input', function() {
+            let value = parseInt(this.value) || 11;
+            if (value < 11) value = 11;
             if (value > 10000) value = 10000;
             this.value = value;
             if (originalQtyInput) originalQtyInput.value = value;
-            updateDecreaseButtonState();
+        });
+        
+        // Handle clicking outside or blur to go back to dropdown
+        quantityInput.addEventListener('blur', function() {
+            const value = parseInt(this.value) || 11;
+            if (value <= 10) {
+                quantitySelect.value = value.toString();
+                quantitySelect.style.display = 'block';
+                this.style.display = 'none';
+            }
         });
         
         // Add to cart
@@ -626,7 +673,10 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             if (originalForm) {
                 // Sync quantity before submitting
                 if (originalQtyInput) {
-                    originalQtyInput.value = stickyQtyInput.value;
+                    const currentValue = quantitySelect.style.display === 'none' 
+                        ? quantityInput.value 
+                        : quantitySelect.value;
+                    originalQtyInput.value = currentValue;
                 }
                 
                 // Trigger the original form submission
@@ -637,21 +687,12 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             }
         });
         
-        function updateDecreaseButtonState() {
-            const currentValue = parseInt(stickyQtyInput.value) || 1;
-            decreaseBtn.disabled = currentValue <= 1;
-        }
-        
-        // Initial state
-        updateDecreaseButtonState();
-        
         // Sync with original quantity input changes
         if (originalQtyInput) {
             const observer = new MutationObserver(function(mutations) {
                 mutations.forEach(function(mutation) {
                     if (mutation.type === 'attributes' && mutation.attributeName === 'value') {
-                        stickyQtyInput.value = originalQtyInput.value;
-                        updateDecreaseButtonState();
+                        syncQuantityFromOriginal();
                     }
                 });
             });
@@ -659,9 +700,22 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             observer.observe(originalQtyInput, { attributes: true });
             
             originalQtyInput.addEventListener('input', function() {
-                stickyQtyInput.value = this.value;
-                updateDecreaseButtonState();
+                syncQuantityFromOriginal();
             });
+        }
+        
+        function syncQuantityFromOriginal() {
+            const originalValue = parseInt(originalQtyInput.value) || 1;
+            if (originalValue <= 10) {
+                quantitySelect.value = originalValue.toString();
+                quantitySelect.style.display = 'block';
+                quantityInput.style.display = 'none';
+            } else {
+                quantitySelect.value = '+10';
+                quantitySelect.style.display = 'none';
+                quantityInput.style.display = 'block';
+                quantityInput.value = originalValue;
+            }
         }
     }
     
