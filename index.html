@@ -386,6 +386,22 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     transform: translateY(0);
 }
 
+.sticky-product-image {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    display: none;
+}
+
+.sticky-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .sticky-product-info {
     display: flex;
     flex-direction: column;
@@ -523,6 +539,16 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     background: #678499;
 }
 
+@media (min-width: 769px) {
+    .sticky-product-image {
+        display: block;
+    }
+    
+    .sticky-product-info {
+        max-width: 40%;
+    }
+}
+
 @media (max-width: 768px) {
     .sticky-product-container {
         flex-direction: column;
@@ -582,6 +608,11 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         const oldPrice = document.querySelector('.old-price .price')?.textContent?.trim() || '';
         const discount = document.querySelector('.special-price-discount')?.textContent?.trim() || '';
         
+        // Get product image for desktop
+        const productImageElement = document.querySelector('.fotorama__stage__frame.fotorama__active .fotorama__img');
+        const productImageSrc = productImageElement ? productImageElement.src : '';
+        const productImageAlt = productImageElement ? productImageElement.alt : '';
+        
         // Get original form and quantity input references
         originalForm = document.getElementById('product_addtocart_form');
         originalQtyInput = document.getElementById('qty');
@@ -590,6 +621,10 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         stickyContainer = document.createElement('div');
         stickyContainer.className = 'sticky-product-container';
         stickyContainer.innerHTML = `
+            ${productImageSrc ? `<div class="sticky-product-image">
+                <img src="${productImageSrc}" alt="${productImageAlt}" loading="lazy">
+            </div>` : ''}
+            
             <div class="sticky-product-info">
                 <h2 class="sticky-product-name">${productName}</h2>
             </div>
