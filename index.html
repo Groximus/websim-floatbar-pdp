@@ -361,153 +361,102 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     }
   
   </script></div></div>    </div></div>
-
-<!-- Sticky Bottom Product Container -->
-<div id="sticky-bottom-container" class="sticky-bottom-product-container hidden">
-    <div class="sticky-product-content">
-        <div class="sticky-product-left">
-            <div class="sticky-product-image">
-                <img src="https://mcstaging.centraloeste.com.ar/media/catalog/product/cache/426d4d8ddc8e88a582fa97d890eba748/s/e/serum_capilar_dove_oleo_bond_intense_repair_x110ml_2024-12-06_14-28-07.png" alt="con IVA 2 unidad 50% 1000" loading="lazy">
-            </div>
-            <div class="sticky-product-info">
-                <h3 class="sticky-product-name">con IVA 2 unidad 50% 1000</h3>
-                <div class="sticky-product-sku">SKU: 7791984001468</div>
-            </div>
-        </div>
-        <div class="sticky-product-right">
-            <div class="sticky-product-price">
-                <span class="sticky-special-price">$ 500,00</span>
-                <span class="sticky-old-price">$ 1.000,00</span>
-                <span class="sticky-discount">50% OFF</span>
-            </div>
-            <div class="sticky-quantity-control">
-                <label>Cantidad:</label>
-                <div class="sticky-qty-controls">
-                    <button class="sticky-qty-deduce" data-role="sticky-qty-deduce">-</button>
-                    <input type="number" id="sticky-qty" value="1" min="1" max="10000">
-                    <button class="sticky-qty-add" data-role="sticky-qty-add">+</button>
-                </div>
-            </div>
-            <button class="sticky-add-to-cart" id="sticky-add-to-cart">
-                <span>Agregar al carrito</span>
-            </button>
-        </div>
-    </div>
-</div>
-
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
 <style>
-.sticky-bottom-product-container {
+.sticky-product-container {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
     background: white;
     border-top: 1px solid #e0e0e0;
-    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    padding: 15px 20px;
+    z-index: 999;
+    transform: translateY(100%);
     transition: transform 0.3s ease-in-out;
-    transform: translateY(100%);
-}
-
-.sticky-bottom-product-container.visible {
-    transform: translateY(0);
-}
-
-.sticky-bottom-product-container.hidden {
-    transform: translateY(100%);
-}
-
-.sticky-product-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px 20px;
-    max-width: 1200px;
-    margin: 0 auto;
+    gap: 15px;
 }
 
-.sticky-product-left {
-    display: flex;
-    align-items: center;
-    flex: 1;
-}
-
-.sticky-product-image {
-    width: 60px;
-    height: 60px;
-    margin-right: 15px;
-    flex-shrink: 0;
-}
-
-.sticky-product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 4px;
+.sticky-product-container.show {
+    transform: translateY(0);
 }
 
 .sticky-product-info {
+    display: flex;
+    flex-direction: column;
     flex: 1;
+    max-width: 50%;
 }
 
 .sticky-product-name {
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 500;
     margin: 0 0 5px 0;
-    color: #333;
     line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.sticky-product-sku {
-    font-size: 12px;
+.sticky-product-brand {
+    font-size: 14px;
     color: #666;
     margin: 0;
 }
 
-.sticky-product-right {
+.sticky-product-actions {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
+    flex: 1;
+    justify-content: flex-end;
 }
 
-.sticky-product-price {
+.sticky-price-container {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
 }
 
-.sticky-special-price {
+.sticky-current-price {
     font-size: 18px;
-    font-weight: 700;
-    color: #333;
+    font-weight: bold;
+    color: #000;
+    margin: 0;
 }
 
 .sticky-old-price {
     font-size: 14px;
     color: #999;
     text-decoration: line-through;
+    margin: 0;
 }
 
 .sticky-discount {
     font-size: 12px;
     color: #e74c3c;
-    font-weight: 600;
+    font-weight: bold;
+    margin: 0;
 }
 
-.sticky-quantity-control {
+.sticky-quantity-container {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 5px;
+    gap: 10px;
 }
 
-.sticky-quantity-control label {
-    font-size: 12px;
+.sticky-quantity-label {
+    font-size: 14px;
     color: #666;
     margin: 0;
 }
 
-.sticky-qty-controls {
+.sticky-quantity-controls {
     display: flex;
     align-items: center;
     border: 1px solid #ddd;
@@ -515,173 +464,230 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     overflow: hidden;
 }
 
-.sticky-qty-deduce,
-.sticky-qty-add {
-    background: #f8f8f8;
+.sticky-qty-btn {
+    background: #f5f5f5;
     border: none;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 8px 12px;
     cursor: pointer;
     font-size: 16px;
-    font-weight: 600;
-    color: #333;
+    transition: background-color 0.2s;
 }
 
-.sticky-qty-deduce:hover,
-.sticky-qty-add:hover {
-    background: #e8e8e8;
+.sticky-qty-btn:hover {
+    background: #e0e0e0;
 }
 
-.sticky-qty-deduce.disabled {
+.sticky-qty-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
-#sticky-qty {
+.sticky-qty-input {
     border: none;
-    width: 50px;
-    height: 32px;
     text-align: center;
+    width: 50px;
+    padding: 8px 5px;
     font-size: 14px;
     outline: none;
-    background: white;
 }
 
 .sticky-add-to-cart {
-    background: #007bff;
+    background: #4a606f;
     color: white;
     border: none;
-    padding: 10px 20px;
+    padding: 12px 20px;
     border-radius: 4px;
-    font-size: 14px;
-    font-weight: 600;
     cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
     transition: background-color 0.2s;
+    white-space: nowrap;
 }
 
 .sticky-add-to-cart:hover {
-    background: #0056b3;
+    background: #678499;
 }
 
 @media (max-width: 768px) {
-    .sticky-product-content {
+    .sticky-product-container {
         flex-direction: column;
-        gap: 10px;
         padding: 10px 15px;
+        gap: 10px;
     }
     
-    .sticky-product-left {
-        width: 100%;
-        justify-content: flex-start;
+    .sticky-product-info {
+        max-width: 100%;
+        align-items: center;
+        text-align: center;
     }
     
-    .sticky-product-right {
+    .sticky-product-actions {
         width: 100%;
         justify-content: space-between;
-        gap: 10px;
     }
     
     .sticky-product-name {
-        font-size: 14px;
-    }
-    
-    .sticky-special-price {
-        font-size: 16px;
+        white-space: normal;
+        text-overflow: unset;
     }
 }
 </style>
 
 <script>
-// Sticky bottom container functionality
-const stickyContainer = document.getElementById('sticky-bottom-container');
-const originalQtyInput = document.getElementById('qty');
-const stickyQtyInput = document.getElementById('sticky-qty');
-const originalAddButton = document.getElementById('product-addtocart-button');
-const stickyAddButton = document.getElementById('sticky-add-to-cart');
-
-// Scroll detection
-let isAtTop = true;
-
-function handleScroll() {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    const newIsAtTop = scrollTop <= 50;
+(function() {
+    let stickyContainer;
+    let isVisible = false;
+    let originalQtyInput;
+    let originalForm;
     
-    if (newIsAtTop !== isAtTop) {
-        isAtTop = newIsAtTop;
+    function createStickyContainer() {
+        // Extract product information from existing elements
+        const productName = document.querySelector('[data-ui-id="page-title-wrapper"]')?.textContent?.trim() || '';
+        const specialPrice = document.querySelector('.special-price .price')?.textContent?.trim() || '';
+        const oldPrice = document.querySelector('.old-price .price')?.textContent?.trim() || '';
+        const discount = document.querySelector('.special-price-discount')?.textContent?.trim() || '';
         
-        if (isAtTop) {
-            stickyContainer.classList.remove('visible');
-            stickyContainer.classList.add('hidden');
-        } else {
-            stickyContainer.classList.remove('hidden');
-            stickyContainer.classList.add('visible');
+        // Get original form and quantity input references
+        originalForm = document.getElementById('product_addtocart_form');
+        originalQtyInput = document.getElementById('qty');
+        
+        // Create sticky container
+        stickyContainer = document.createElement('div');
+        stickyContainer.className = 'sticky-product-container';
+        stickyContainer.innerHTML = `
+            <div class="sticky-product-info">
+                <h2 class="sticky-product-name">${productName}</h2>
+            </div>
+            
+            <div class="sticky-product-actions">
+                <div class="sticky-price-container">
+                    ${specialPrice ? `<p class="sticky-current-price">${specialPrice}</p>` : ''}
+                    ${oldPrice ? `<p class="sticky-old-price">${oldPrice}</p>` : ''}
+                    ${discount ? `<p class="sticky-discount">${discount}</p>` : ''}
+                </div>
+                
+                <div class="sticky-quantity-container">
+                    <span class="sticky-quantity-label">Cantidad:</span>
+                    <div class="sticky-quantity-controls">
+                        <button type="button" class="sticky-qty-btn sticky-qty-decrease">-</button>
+                        <input type="number" class="sticky-qty-input" value="1" min="1" max="10000">
+                        <button type="button" class="sticky-qty-btn sticky-qty-increase">+</button>
+                    </div>
+                </div>
+                
+                <button type="button" class="sticky-add-to-cart">Agregar al carrito</button>
+            </div>
+        `;
+        
+        document.body.appendChild(stickyContainer);
+        
+        // Set up event listeners
+        setupEventListeners();
+    }
+    
+    function setupEventListeners() {
+        const stickyQtyInput = stickyContainer.querySelector('.sticky-qty-input');
+        const decreaseBtn = stickyContainer.querySelector('.sticky-qty-decrease');
+        const increaseBtn = stickyContainer.querySelector('.sticky-qty-increase');
+        const addToCartBtn = stickyContainer.querySelector('.sticky-add-to-cart');
+        
+        // Quantity controls
+        decreaseBtn.addEventListener('click', function() {
+            const currentValue = parseInt(stickyQtyInput.value) || 1;
+            if (currentValue > 1) {
+                const newValue = currentValue - 1;
+                stickyQtyInput.value = newValue;
+                if (originalQtyInput) originalQtyInput.value = newValue;
+                updateDecreaseButtonState();
+            }
+        });
+        
+        increaseBtn.addEventListener('click', function() {
+            const currentValue = parseInt(stickyQtyInput.value) || 1;
+            if (currentValue < 10000) {
+                const newValue = currentValue + 1;
+                stickyQtyInput.value = newValue;
+                if (originalQtyInput) originalQtyInput.value = newValue;
+                updateDecreaseButtonState();
+            }
+        });
+        
+        stickyQtyInput.addEventListener('input', function() {
+            let value = parseInt(this.value) || 1;
+            if (value < 1) value = 1;
+            if (value > 10000) value = 10000;
+            this.value = value;
+            if (originalQtyInput) originalQtyInput.value = value;
+            updateDecreaseButtonState();
+        });
+        
+        // Add to cart
+        addToCartBtn.addEventListener('click', function() {
+            if (originalForm) {
+                // Sync quantity before submitting
+                if (originalQtyInput) {
+                    originalQtyInput.value = stickyQtyInput.value;
+                }
+                
+                // Trigger the original form submission
+                const originalAddToCartBtn = document.getElementById('product-addtocart-button');
+                if (originalAddToCartBtn) {
+                    originalAddToCartBtn.click();
+                }
+            }
+        });
+        
+        function updateDecreaseButtonState() {
+            const currentValue = parseInt(stickyQtyInput.value) || 1;
+            decreaseBtn.disabled = currentValue <= 1;
+        }
+        
+        // Initial state
+        updateDecreaseButtonState();
+        
+        // Sync with original quantity input changes
+        if (originalQtyInput) {
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'attributes' && mutation.attributeName === 'value') {
+                        stickyQtyInput.value = originalQtyInput.value;
+                        updateDecreaseButtonState();
+                    }
+                });
+            });
+            
+            observer.observe(originalQtyInput, { attributes: true });
+            
+            originalQtyInput.addEventListener('input', function() {
+                stickyQtyInput.value = this.value;
+                updateDecreaseButtonState();
+            });
         }
     }
-}
-
-// Throttled scroll handler
-let scrollTimeout;
-window.addEventListener('scroll', () => {
-    if (scrollTimeout) {
-        clearTimeout(scrollTimeout);
+    
+    function handleScroll() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const shouldShow = scrollTop > 100; // Show after scrolling 100px
+        
+        if (shouldShow && !isVisible) {
+            stickyContainer.classList.add('show');
+            isVisible = true;
+        } else if (!shouldShow && isVisible) {
+            stickyContainer.classList.remove('show');
+            isVisible = false;
+        }
     }
-    scrollTimeout = setTimeout(handleScroll, 10);
-});
-
-// Sync quantity between original and sticky
-function syncQuantity(source, target) {
-    target.value = source.value;
-    updateQtyButtons();
-}
-
-originalQtyInput.addEventListener('input', () => syncQuantity(originalQtyInput, stickyQtyInput));
-stickyQtyInput.addEventListener('input', () => syncQuantity(stickyQtyInput, originalQtyInput));
-
-// Quantity controls for sticky container
-const stickyQtyDeduceBtn = document.querySelector('[data-role="sticky-qty-deduce"]');
-const stickyQtyAddBtn = document.querySelector('[data-role="sticky-qty-add"]');
-
-function updateQtyButtons() {
-    const qty = parseInt(stickyQtyInput.value) || 1;
-    stickyQtyDeduceBtn.classList.toggle('disabled', qty <= 1);
-}
-
-stickyQtyDeduceBtn.addEventListener('click', () => {
-    const currentQty = parseInt(stickyQtyInput.value) || 1;
-    if (currentQty > 1) {
-        const newQty = currentQty - 1;
-        stickyQtyInput.value = newQty;
-        originalQtyInput.value = newQty;
-        updateQtyButtons();
+    
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+            createStickyContainer();
+            window.addEventListener('scroll', handleScroll);
+        });
+    } else {
+        createStickyContainer();
+        window.addEventListener('scroll', handleScroll);
     }
-});
-
-stickyQtyAddBtn.addEventListener('click', () => {
-    const currentQty = parseInt(stickyQtyInput.value) || 1;
-    if (currentQty < 10000) {
-        const newQty = currentQty + 1;
-        stickyQtyInput.value = newQty;
-        originalQtyInput.value = newQty;
-        updateQtyButtons();
-    }
-});
-
-// Sticky add to cart functionality
-stickyAddButton.addEventListener('click', () => {
-    // Sync quantity before submitting
-    originalQtyInput.value = stickyQtyInput.value;
-    // Trigger the original form submission
-    originalAddButton.click();
-});
-
-// Initialize
-updateQtyButtons();
-handleScroll();
+})();
 </script>
-
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
-</body>
 </html>
