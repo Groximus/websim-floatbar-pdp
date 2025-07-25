@@ -993,13 +993,13 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                 this.style.display = 'none';
                 quantityInput.style.display = 'block';
                 quantityInput.focus();
-                quantityInput.value = '11';
-                if (originalQtyInput) originalQtyInput.value = '11';
+                quantityInput.value = '';
+                if (originalQtyInput) originalQtyInput.value = '1';
                 // Sync mobile
                 mobileQuantitySelect.value = '+10';
                 mobileQuantitySelect.style.display = 'none';
                 mobileQuantityInput.style.display = 'block';
-                mobileQuantityInput.value = '11';
+                mobileQuantityInput.value = '';
             } else {
                 if (originalQtyInput) originalQtyInput.value = this.value;
                 // Sync mobile
@@ -1008,8 +1008,8 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         });
         
         quantityInput.addEventListener('input', function() {
-            let value = parseInt(this.value) || 11;
-            if (value < 11) value = 11;
+            let value = parseInt(this.value) || 1;
+            if (value < 1) value = 1;
             if (value > 10000) value = 10000;
             this.value = value;
             if (originalQtyInput) originalQtyInput.value = value;
@@ -1018,8 +1018,8 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         });
         
         quantityInput.addEventListener('blur', function() {
-            const value = parseInt(this.value) || 11;
-            if (value <= 10) {
+            const value = parseInt(this.value) || 1;
+            if (value >= 1 && value <= 10) {
                 quantitySelect.value = value.toString();
                 quantitySelect.style.display = 'block';
                 this.style.display = 'none';
@@ -1036,13 +1036,13 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                 this.style.display = 'none';
                 mobileQuantityInput.style.display = 'block';
                 mobileQuantityInput.focus();
-                mobileQuantityInput.value = '11';
-                if (originalQtyInput) originalQtyInput.value = '11';
+                mobileQuantityInput.value = '';
+                if (originalQtyInput) originalQtyInput.value = '1';
                 // Sync desktop
                 quantitySelect.value = '+10';
                 quantitySelect.style.display = 'none';
                 quantityInput.style.display = 'block';
-                quantityInput.value = '11';
+                quantityInput.value = '';
             } else {
                 if (originalQtyInput) originalQtyInput.value = this.value;
                 // Sync desktop
@@ -1051,8 +1051,8 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         });
         
         mobileQuantityInput.addEventListener('input', function() {
-            let value = parseInt(this.value) || 11;
-            if (value < 11) value = 11;
+            let value = parseInt(this.value) || 1;
+            if (value < 1) value = 1;
             if (value > 10000) value = 10000;
             this.value = value;
             if (originalQtyInput) originalQtyInput.value = value;
@@ -1061,8 +1061,8 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         });
         
         mobileQuantityInput.addEventListener('blur', function() {
-            const value = parseInt(this.value) || 11;
-            if (value <= 10) {
+            const value = parseInt(this.value) || 1;
+            if (value >= 1 && value <= 10) {
                 mobileQuantitySelect.value = value.toString();
                 mobileQuantitySelect.style.display = 'block';
                 this.style.display = 'none';
