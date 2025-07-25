@@ -1140,7 +1140,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     
     function handleScroll() {
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const shouldShow = scrollTop > 100; // Show after scrolling 100px
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+        const scrollThreshold = isMobile ? 300 : 500; // 300px for mobile, 500px for desktop
+        const shouldShow = scrollTop > scrollThreshold;
         
         // Desktop sticky
         if (shouldShow && !isVisible) {
