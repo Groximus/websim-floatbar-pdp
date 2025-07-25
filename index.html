@@ -786,6 +786,49 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     let originalQtyInput;
     let originalForm;
     
+    function getProductImage() {
+        // Try to get the product image with multiple attempts and fallbacks
+        let productImageElement;
+        
+        // First, try fotorama-specific selectors (most reliable for this gallery type)
+        const fotoramaSelectors = [
+            '.fotorama__stage__frame.fotorama__active .fotorama__img',
+            '.fotorama__stage__frame[data-active="true"] .fotorama__img',
+            '[data-gallery-role="gallery"] .fotorama__stage__frame.fotorama__active .fotorama__img',
+            '[data-gallery-role="gallery"] .fotorama__stage__frame[data-active="true"] .fotorama__img',
+            '.fotorama__stage .fotorama__stage__frame.fotorama__active img',
+            '.fotorama__stage .fotorama__stage__frame[data-active="true"] img'
+        ];
+        
+        // Try fotorama selectors first
+        for (const selector of fotoramaSelectors) {
+            productImageElement = document.querySelector(selector);
+            if (productImageElement && productImageElement.src) {
+                return productImageElement;
+            }
+        }
+        
+        // Fallback to other common selectors
+        const fallbackSelectors = [
+            '.product-image-main img',
+            '.gallery-image img',
+            '.product-media img',
+            '.product-gallery img',
+            '[data-gallery-role="gallery"] img',
+            '.product-image img',
+            '.main-image img'
+        ];
+        
+        for (const selector of fallbackSelectors) {
+            productImageElement = document.querySelector(selector);
+            if (productImageElement && productImageElement.src) {
+                return productImageElement;
+            }
+        }
+        
+        return null;
+    }
+    
     function createStickyContainer() {
         // Extract product information from existing elements
         const productName = document.querySelector('[data-ui-id="page-title-wrapper"]')?.textContent?.trim() || '';
@@ -793,28 +836,27 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         const oldPrice = document.querySelector('.old-price .price')?.textContent?.trim() || '';
         const discount = document.querySelector('.special-price-discount')?.textContent?.trim() || '';
         
-        // Get product image with multiple fallback selectors for better compatibility
-        let productImageElement = document.querySelector('.fotorama__stage__frame.fotorama__active .fotorama__img');
-        if (!productImageElement) {
-            productImageElement = document.querySelector('.product-image-main img');
-        }
-        if (!productImageElement) {
-            productImageElement = document.querySelector('.gallery-image img');
-        }
-        if (!productImageElement) {
-            productImageElement = document.querySelector('.product-media img');
-        }
-        if (!productImageElement) {
-            productImageElement = document.querySelector('.product-gallery img');
-        }
-        if (!productImageElement) {
-            productImageElement = document.querySelector('[data-gallery-role="gallery"] img');
-        }
-        if (!productImageElement) {
-            productImageElement = document.querySelector('.product-image img');
-        }
-        if (!productImageElement) {
-            productImageElement = document.querySelector('.main-image img');
+        // Get product image with retry mechanism
+        let productImageElement = getProductImage();
+        let retryCount = 0;
+        const maxRetries = 5;
+        
+        // If no image found, retry with delays (gallery might still be loading)
+        if (!productImageElement && retryCount < maxRetries) {
+            const retryImageSearch = () => {
+                setTimeout(() => {
+                    productImageElement = getProductImage();
+                    retryCount++;
+                    
+                    if (!productImageElement && retryCount < maxRetries) {
+                        retryImageSearch();
+                    } else if (productImageElement) {
+                        // Update the image in already created containers
+                        updateStickyImages(productImageElement.src, productImageElement.alt);
+                    }
+                }, 200 * retryCount); // Increasing delay
+            };
+            retryImageSearch();
         }
         
         const productImageSrc = productImageElement ? productImageElement.src : '';
@@ -912,6 +954,26 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         
         // Set up event listeners
         setupEventListeners();
+    }
+    
+    function updateStickyImages(src, alt) {
+        // Update desktop container image
+        const desktopImageContainer = stickyContainer.querySelector('.sticky-product-image');
+        if (desktopImageContainer) {
+            desktopImageContainer.innerHTML = `<img src="${src}" alt="${alt}" loading="lazy">`;
+        } else if (src) {
+            // Add image container if it didn't exist initially
+            const imageHtml = `<div class="sticky-product-image">
+                <img src="${src}" alt="${alt}" loading="lazy">
+            </div>`;
+            stickyContainer.insertAdjacentHTML('afterbegin', imageHtml);
+        }
+        
+        // Update mobile container image
+        const mobileImageContainer = mobileStickyContainer.querySelector('.mobile-sticky-image');
+        if (mobileImageContainer && src) {
+            mobileImageContainer.innerHTML = `<img src="${src}" alt="${alt}" loading="lazy">`;
+        }
     }
     
     function setupEventListeners() {
