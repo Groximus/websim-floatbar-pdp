@@ -499,13 +499,16 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 }
 
 .sticky-quantity-dropdown::after {
-    content: '▲';
+    content: '';
     position: absolute;
     top: 50%;
     right: 8px;
     transform: translateY(-50%);
-    font-size: 12px;
-    color: #1825aa;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 6px solid #1825aa;
     pointer-events: none;
 }
 
@@ -703,13 +706,16 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 }
 
 .mobile-quantity-dropdown::after {
-    content: '▲';
+    content: '';
     position: absolute;
     top: 50%;
     right: 8px;
     transform: translateY(-50%);
-    font-size: 12px;
-    color: #1825aa;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 6px solid #1825aa;
     pointer-events: none;
 }
 
@@ -787,8 +793,30 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         const oldPrice = document.querySelector('.old-price .price')?.textContent?.trim() || '';
         const discount = document.querySelector('.special-price-discount')?.textContent?.trim() || '';
         
-        // Get product image for desktop
-        const productImageElement = document.querySelector('.fotorama__stage__frame.fotorama__active .fotorama__img');
+        // Get product image with multiple fallback selectors for better compatibility
+        let productImageElement = document.querySelector('.fotorama__stage__frame.fotorama__active .fotorama__img');
+        if (!productImageElement) {
+            productImageElement = document.querySelector('.product-image-main img');
+        }
+        if (!productImageElement) {
+            productImageElement = document.querySelector('.gallery-image img');
+        }
+        if (!productImageElement) {
+            productImageElement = document.querySelector('.product-media img');
+        }
+        if (!productImageElement) {
+            productImageElement = document.querySelector('.product-gallery img');
+        }
+        if (!productImageElement) {
+            productImageElement = document.querySelector('[data-gallery-role="gallery"] img');
+        }
+        if (!productImageElement) {
+            productImageElement = document.querySelector('.product-image img');
+        }
+        if (!productImageElement) {
+            productImageElement = document.querySelector('.main-image img');
+        }
+        
         const productImageSrc = productImageElement ? productImageElement.src : '';
         const productImageAlt = productImageElement ? productImageElement.alt : '';
         
