@@ -372,11 +372,10 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     right: 0;
     background: white;
     border-top: 1px solid #e0e0e0;
-    box-shadow: 0 0 13px 0px grey;
-    padding: 15px 10%;
-    z-index: 999;
+    padding: 9px 7% 9px 10%;
+    z-index: 700;
     transform: translateY(100%);
-    transition: transform 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out, box-shadow 0.1s ease-in-out 0.3s;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -385,6 +384,8 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 
 .sticky-product-container.show {
     transform: translateY(0);
+    box-shadow: 0 0 13px 0px grey;
+    transition: transform 0.3s ease-in-out, box-shadow 0.1s ease-in-out;
 }
 
 .sticky-product-image {
@@ -393,7 +394,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     height: 60px;
     border-radius: 4px;
     overflow: hidden;
-    border: 1px solid #e0e0e0;
+    border: 1px solid transparent;
     display: none;
 }
 
@@ -418,7 +419,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: #1825aa;
+    color: #0F172B;
 }
 
 .sticky-product-brand {
@@ -430,9 +431,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 .sticky-product-actions {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 5%;
     flex: 1;
-    justify-content: flex-end;
+    justify-content: flex-start;
 }
 
 .sticky-price-container {
@@ -442,14 +443,16 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 }
 
 .sticky-current-price {
-    font-size: 18px;
-    font-weight: bold;
-    color: #841f75;
+    font-size: 16px;
+    font-weight: 700;
+    color: #000000;
     margin: 0;
+    order: 3;
 }
 
 .sticky-old-price {
-    font-size: 14px;
+    order: 2;
+    font-size: 12px;
     color: #757575;
     text-decoration: line-through;
     margin: 0;
@@ -457,9 +460,21 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 
 .sticky-discount {
     font-size: 12px;
-    color: #8cc046;
-    font-weight: bold;
+    color: #0d542b ;
+    font-weight: 600;
     margin: 0;
+    padding: 0.15rem 0.62rem;
+}
+
+.sticky-product-label {
+    order: 1;
+    font-size: 12px;
+    color: #0d542b;
+    font-weight: 600;
+    line-height: 1.75;
+    padding-inline: .75rem;
+    margin: 0;
+    border: 1px solid transparent;
 }
 
 .sticky-quantity-container {
@@ -478,11 +493,12 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 .sticky-quantity-dropdown {
     position: relative;
     display: inline-block;
+    width: 80px;
 }
 
 .sticky-quantity-select {
     background: #f5f5f5;
-    border: 1px solid #1825aa;
+    border: 1px solid #0d542b ;
     border-radius: 15px;
     padding: 8px 30px 8px 12px;
     font-size: 14px;
@@ -490,7 +506,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     appearance: none;
     min-width: 80px;
     text-align: center;
-    color: #1825aa;
+    color: #0d542b ;
+    width: 80px;
+    box-sizing: border-box;
 }
 
 .sticky-quantity-select:focus {
@@ -521,6 +539,8 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     min-width: 80px;
     text-align: center;
     display: none;
+    width: 80px;
+    box-sizing: border-box;
 }
 
 .sticky-quantity-input:focus {
@@ -536,13 +556,20 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     border-radius: 20px;
     cursor: pointer;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 400;
     transition: background-color 0.2s;
     white-space: nowrap;
 }
 
 .sticky-add-to-cart:hover {
     background: #4a4a4a;
+}
+
+/* Tablet/Desktop intermediate width: 769px–1100px */
+@media (min-width: 769px) and (max-width: 1100px) {
+    .sticky-product-container {
+        padding: 9px 15% 9px 4%;
+    }
 }
 
 @media (min-width: 769px) {
@@ -609,16 +636,17 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     right: 0;
     background: white;
     border-top: 1px solid #e0e0e0;
-    box-shadow: 0 0 13px 0px grey;
-    padding: 15px;
-    z-index: 999;
+    padding: 15px 10%;
+    z-index: 700;
     transform: translateY(100%);
-    transition: transform 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out, box-shadow 0.1s ease-in-out 0.3s;
     display: none;
 }
 
 .mobile-sticky-product-container.show {
     transform: translateY(0);
+    box-shadow: 0 0 13px 0px grey;
+    transition: transform 0.3s ease-in-out, box-shadow 0.1s ease-in-out;
 }
 
 .mobile-sticky-grid {
@@ -636,7 +664,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     height: 60px;
     border-radius: 4px;
     overflow: hidden;
-    border: 1px solid #e0e0e0;
+    border: 1px solid transparent;
     margin: 0 auto;
     display: flex;
     justify-content: center;
@@ -654,8 +682,8 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 
 .mobile-sticky-current-price {
     font-size: 18px;
-    font-weight: bold;
-    color: #841f75;
+    font-weight: 700;
+    color: #000000;
     margin: 0 0 2px 0;
     line-height: 1.2;
 }
@@ -670,10 +698,20 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 
 .mobile-sticky-discount {
     font-size: 12px;
-    color: #8cc046;
-    font-weight: bold;
+    color: #0d542b;
+    font-weight: 600;
     margin: 0;
     line-height: 1.2;
+    padding: 0.15rem 0.62rem;
+}
+
+.mobile-sticky-label {
+    font-size: 12px;
+    color: #0d542b;
+    font-weight: bold;
+    margin: -8px 0px 3px 0px;
+    line-height: 1.2;
+    padding: 5px 8px;
 }
 
 .mobile-sticky-quantity {
@@ -689,7 +727,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 
 .mobile-quantity-select {
     background: #f5f5f5;
-    border: 1px solid #1825aa;
+    border: 1px solid #0d542b;
     border-radius: 15px;
     padding: 10px 30px 10px 12px;
     font-size: 14px;
@@ -697,7 +735,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     appearance: none;
     width: 100%;
     text-align: center;
-    color: #1825aa;
+    color: #0d542b;
 }
 
 .mobile-quantity-select:focus {
@@ -749,7 +787,238 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     border-radius: 20px;
     cursor: pointer;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 400;
+    transition: background-color 0.2s;
+    width: 100%;
+}
+
+.mobile-add-to-cart:hover {
+    background: #4a4a4a;
+}
+
+/* Tablet/Desktop intermediate width: 769px–1100px */
+@media (min-width: 769px) and (max-width: 1100px) {
+    .sticky-product-container {
+        padding: 9px 15% 9px 4%;
+    }
+}
+
+@media (min-width: 769px) {
+    .sticky-product-image {
+        display: block;
+    }
+    
+    .sticky-product-info {
+        max-width: 40%;
+    }
+}
+
+@media (max-width: 768px) {
+    .sticky-product-container {
+        display: none !important;
+    }
+    
+    .sticky-product-image {
+        display: block;
+    }
+    
+    .sticky-product-info {
+        max-width: 100%;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+    }
+    
+    .sticky-product-actions {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+    
+    .sticky-price-container {
+        width: 100%;
+        align-items: center;
+        margin-bottom: 10px;
+        order: -1;
+    }
+    
+    .sticky-quantity-container {
+        width: 45%;
+        justify-content: center;
+    }
+    
+    .sticky-add-to-cart {
+        width: 45%;
+        margin-left: 10px;
+    }
+    
+    .sticky-product-name {
+        white-space: normal;
+        text-overflow: unset;
+        text-align: center;
+    }
+}
+
+/* Mobile Sticky Product Container */
+.mobile-sticky-product-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    padding: 15px 10%;
+    z-index: 700;
+    transform: translateY(100%);
+    transition: transform 0.3s ease-in-out, box-shadow 0.1s ease-in-out 0.3s;
+    display: none;
+}
+
+.mobile-sticky-product-container.show {
+    transform: translateY(0);
+    box-shadow: 0 0 13px 0px grey;
+    transition: transform 0.3s ease-in-out, box-shadow 0.1s ease-in-out;
+}
+
+.mobile-sticky-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.mobile-sticky-image {
+    grid-row: 1;
+    grid-column: 1;
+    width: 60px;
+    height: 60px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+}
+
+.mobile-sticky-price {
+    grid-row: 1;
+    grid-column: 2;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 12px;
+}
+
+.mobile-sticky-current-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000000;
+    margin: 0 0 2px 0;
+    line-height: 1.2;
+}
+
+.mobile-sticky-old-price {
+    font-size: 14px;
+    color: #757575;
+    text-decoration: line-through;
+    margin: 0 0 2px 0;
+    line-height: 1.2;
+}
+
+.mobile-sticky-discount {
+    font-size: 12px;
+    color: #0d542b;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.2;
+    padding: 0.15rem 0.62rem;
+}
+
+.mobile-sticky-label {
+    font-size: 12px;
+    color: #0d542b;
+    font-weight: bold;
+    margin: -8px 0px 3px 0px;
+    line-height: 1.2;
+    padding: 5px 8px;
+}
+
+.mobile-sticky-quantity {
+    grid-row: 2;
+    grid-column: 1;
+}
+
+.mobile-quantity-dropdown {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.mobile-quantity-select {
+    background: #f5f5f5;
+    border: 1px solid #0d542b;
+    border-radius: 15px;
+    padding: 10px 30px 10px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    appearance: none;
+    width: 100%;
+    text-align: center;
+    color: #0d542b;
+}
+
+.mobile-quantity-select:focus {
+    outline: none;
+    border-color: #1825aa;
+}
+
+.mobile-quantity-dropdown::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 6px solid #1825aa;
+    pointer-events: none;
+}
+
+.mobile-quantity-input {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 14px;
+    width: 100%;
+    text-align: center;
+    display: none;
+}
+
+.mobile-quantity-input:focus {
+    outline: none;
+    border-color: #4a606f;
+}
+
+.mobile-sticky-cart {
+    grid-row: 2;
+    grid-column: 2;
+    padding-left: 8px;
+}
+
+.mobile-add-to-cart {
+    background: #353535;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
     transition: background-color 0.2s;
     width: 100%;
 }
@@ -779,12 +1048,29 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 <!-- START: Sticky Product Container Script -->
 <script>
 (function() {
+    // BEGIN: Promotion label detection explanation
+    /**
+     * Detects product promotion labels for the floatbar:
+     * 1. Searches for an element '.label-wrapper .label-text' and reads its text
+     *    (e.g., "2x1", "3x2", "4x3", "-50% 2da unidad", "-60% 2da unidad", "-70% 2da unidad", "-80% 2da unidad").
+     * 2. isValidProductLabel(label) checks whether the found label is in the allowed list.
+     * 3. getLabelDiscountPercentage(label) maps the label to its discount percentage.
+     * 4. getQuantityConfig(label) adjusts:
+     *      - defaultQty (e.g., 2 for "2x1", 3 for "3x2", etc.)
+     *      - options list to multiples of that base (e.g., [2,4,6] for "2x1")
+     *      - plusOption to match (e.g., "+20" for "2x1", "+30" for "3x2").
+     * 
+     * These configurations drive:
+     * - How the old and new prices are calculated and displayed (including the "x un." suffix when using labels)
+     * - Which quantities appear by default in the desktop and mobile sticky bars.
+     */
     let stickyContainer;
     let mobileStickyContainer;
     let isVisible = false;
     let isMobileVisible = false;
     let originalQtyInput;
     let originalForm;
+    let currentImageSrc = ''; // Track current image source
     
     function getProductImage() {
         // Try to get the product image with multiple attempts and fallbacks
@@ -829,19 +1115,253 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         return null;
     }
     
+    function getProductLabel() {
+        // Only look for labels inside a visible prlabel-container
+        const labelElement = document.querySelector('.prlabel-container.view .label-wrapper .label-text');
+        return labelElement ? labelElement.textContent.trim() : '';
+    }
+    
+    function isValidProductLabel(label) {
+        const allowedLabels = [
+            '2x1',
+            '3x2',
+            '4x3',
+            '2da50',
+            '2da60',
+            '2da70',
+            '2da80',
+            '-50% 2da unidad',
+            '-60% 2da unidad',
+            '-70% 2da unidad',
+            '-80% 2da unidad'
+        ];
+        return allowedLabels.includes(label);
+    }
+    
+    function getLabelDiscountPercentage(label) {
+        const discounts = {
+            '2x1': 50,
+            '3x2': 33.33,
+            '4x3': 25,
+            '2da50': 25,
+            '2da60': 30,
+            '2da70': 35,
+            '2da80': 40,
+            '-50% 2da unidad': 25,
+            '-60% 2da unidad': 30,
+            '-70% 2da unidad': 35,
+            '-80% 2da unidad': 40
+        };
+        return discounts[label] || 0;
+    }
+    
+    function getPriceInfo() {
+        const priceInfo = {
+            specialPrice: '',
+            oldPrice: '',
+            finalPrice: '',
+            discountPercentage: '',
+            hasDiscount: false,
+            hasLabel: false,
+            calculatedOldPrice: '',
+            calculatedFinalPrice: ''
+        };
+        
+        // Helper function to check if element is inside a related products section
+        function isInRelatedProducts(element) {
+            if (!element) return false;
+            let current = element;
+            while (current) {
+                if (current.getAttribute && current.getAttribute('aria-labelledby') === 'block-related-heading') {
+                    return true;
+                }
+                current = current.parentElement;
+            }
+            return false;
+        }
+        
+        // Check if there's a valid product label
+        const productLabel = getProductLabel();
+        const hasValidLabel = productLabel && isValidProductLabel(productLabel);
+        priceInfo.hasLabel = hasValidLabel;
+        
+        // Get special price (offer price) - exclude related products
+        const specialPriceElements = document.querySelectorAll('.special-price .price-wrapper.price-including-tax .price');
+        let specialPriceElement = null;
+        for (const element of specialPriceElements) {
+            if (!isInRelatedProducts(element)) {
+                specialPriceElement = element;
+                break;
+            }
+        }
+        if (specialPriceElement) {
+            priceInfo.specialPrice = specialPriceElement.textContent.trim();
+        }
+        
+        // Get old price (regular price) - exclude related products
+        const oldPriceElements = document.querySelectorAll('.old-price .price-wrapper.price-including-tax .price');
+        let oldPriceElement = null;
+        for (const element of oldPriceElements) {
+            if (!isInRelatedProducts(element)) {
+                oldPriceElement = element;
+                break;
+            }
+        }
+        if (oldPriceElement) {
+            priceInfo.oldPrice = oldPriceElement.textContent.trim();
+        }
+        
+        // If we have both special and old price, calculate discount
+        if (priceInfo.specialPrice && priceInfo.oldPrice && !hasValidLabel) {
+            priceInfo.hasDiscount = true;
+            priceInfo.finalPrice = priceInfo.specialPrice;
+            
+            // Get numeric values for calculation - exclude related products
+            const specialPriceAmountElements = document.querySelectorAll('.special-price [data-price-amount]');
+            const oldPriceAmountElements = document.querySelectorAll('.old-price [data-price-amount]');
+            
+            let specialPriceAmountElement = null;
+            let oldPriceAmountElement = null;
+            
+            for (const element of specialPriceAmountElements) {
+                if (!isInRelatedProducts(element)) {
+                    specialPriceAmountElement = element;
+                    break;
+                }
+            }
+            
+            for (const element of oldPriceAmountElements) {
+                if (!isInRelatedProducts(element)) {
+                    oldPriceAmountElement = element;
+                    break;
+                }
+            }
+            
+            if (specialPriceAmountElement && oldPriceAmountElement) {
+                const special = parseFloat(specialPriceAmountElement.getAttribute('data-price-amount'));
+                const old = parseFloat(oldPriceAmountElement.getAttribute('data-price-amount'));
+                const discount = Math.round(((old - special) / old) * 100);
+                priceInfo.discountPercentage = `${discount}%`;
+            }
+        } else {
+            // No discount, get final price - exclude related products
+            const finalPriceSelectors = [
+                '.price-box .price-wrapper.price-including-tax .price',
+                '.price-final_price .price-wrapper .price',
+                '.price-box .price'
+            ];
+            
+            let finalPriceElement = null;
+            for (const selector of finalPriceSelectors) {
+                const elements = document.querySelectorAll(selector);
+                for (const element of elements) {
+                    if (!isInRelatedProducts(element)) {
+                        finalPriceElement = element;
+                        break;
+                    }
+                }
+                if (finalPriceElement) break;
+            }
+            
+            if (finalPriceElement) {
+                const originalPriceText = finalPriceElement.textContent.trim();
+                
+                // If there's a valid label, calculate discounted final price
+                if (hasValidLabel) {
+                    const discountPercentage = getLabelDiscountPercentage(productLabel);
+                    if (discountPercentage > 0) {
+                        // Extract numeric value from original price
+                        const originalPriceNumeric = parseFloat(originalPriceText.replace(/[^\d,]/g, '').replace(',', '.'));
+                        if (!isNaN(originalPriceNumeric)) {
+                            // Calculate the discounted final price
+                            const calculatedFinalPriceNumeric = originalPriceNumeric * (1 - discountPercentage / 100);
+
+                            // Format the discounted price with two decimal places always
+                            const formattedFinalPrice = new Intl.NumberFormat('es-AR', {
+                                style: 'currency',
+                                currency: 'ARS',
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2
+                            }).format(calculatedFinalPriceNumeric);
+                            
+                            priceInfo.calculatedOldPrice = originalPriceText; // Original price becomes "old" price
+                            priceInfo.calculatedFinalPrice = formattedFinalPrice + ' x un.'; // Discounted price with "x un."
+                            priceInfo.finalPrice = priceInfo.calculatedFinalPrice;
+                            priceInfo.hasDiscount = true;
+                        }
+                    }
+                } else {
+                    priceInfo.finalPrice = originalPriceText;
+                }
+            }
+        }
+        
+        return priceInfo;
+    }
+    
+    function getQuantityConfig(productLabel) {
+        const config = {
+            defaultQty: 1,
+            options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            plusOption: '+10'
+        };
+        
+        if (!productLabel || !isValidProductLabel(productLabel)) {
+            return config;
+        }
+        
+        switch(productLabel) {
+            case '2x1':
+            case '2da50':
+            case '2da60':
+            case '2da70':
+            case '2da80':
+            case '-50% 2da unidad':
+            case '-60% 2da unidad':
+            case '-70% 2da unidad':
+            case '-80% 2da unidad':
+                config.defaultQty = 2;
+                config.options = [2, 4, 6, 8, 10];
+                config.plusOption = '+20';
+                break;
+            case '3x2':
+                config.defaultQty = 3;
+                config.options = [3, 6, 9];
+                config.plusOption = '+30';
+                break;
+            case '4x3':
+                config.defaultQty = 4;
+                config.options = [4, 8];
+                config.plusOption = '+40';
+                break;
+        }
+        
+        return config;
+    }
+    
+    function createQuantityOptions(config) {
+        let optionsHTML = '';
+        config.options.forEach(qty => {
+            const selected = qty === config.defaultQty ? ' selected' : '';
+            optionsHTML += `<option value="${qty}"${selected}>${qty}</option>`;
+        });
+        optionsHTML += `<option value="${config.plusOption}">${config.plusOption}</option>`;
+        return optionsHTML;
+    }
+    
     function createStickyContainer() {
         // Extract product information from existing elements
         const productName = document.querySelector('[data-ui-id="page-title-wrapper"]')?.textContent?.trim() || '';
-        const specialPrice = document.querySelector('.special-price .price')?.textContent?.trim() || '';
-        const oldPrice = document.querySelector('.old-price .price')?.textContent?.trim() || '';
-        const discount = document.querySelector('.special-price-discount')?.textContent?.trim() || '';
+        const priceInfo = getPriceInfo();
+        const productLabel = getProductLabel();
+        const showProductLabel = productLabel && isValidProductLabel(productLabel);
+        const quantityConfig = getQuantityConfig(productLabel);
         
         // Get product image with retry mechanism
         let productImageElement = getProductImage();
         let retryCount = 0;
         const maxRetries = 5;
         
-        // If no image found, retry with delays (gallery might still be loading)
         if (!productImageElement && retryCount < maxRetries) {
             const retryImageSearch = () => {
                 setTimeout(() => {
@@ -851,10 +1371,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                     if (!productImageElement && retryCount < maxRetries) {
                         retryImageSearch();
                     } else if (productImageElement) {
-                        // Update the image in already created containers
                         updateStickyImages(productImageElement.src, productImageElement.alt);
                     }
-                }, 200 * retryCount); // Increasing delay
+                }, 200 * retryCount);
             };
             retryImageSearch();
         }
@@ -862,9 +1381,39 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         const productImageSrc = productImageElement ? productImageElement.src : '';
         const productImageAlt = productImageElement ? productImageElement.alt : '';
         
-        // Get original form and quantity input references
         originalForm = document.getElementById('product_addtocart_form');
         originalQtyInput = document.getElementById('qty');
+        
+        if (originalQtyInput) {
+            originalQtyInput.value = quantityConfig.defaultQty;
+        }
+        
+        // Build price display HTML (order adapted to reference snippet)
+        let priceDisplayHTML = '';
+        if (priceInfo.hasDiscount) {
+            if (priceInfo.hasLabel && priceInfo.calculatedOldPrice) {
+                // Has label: show original price as old price, label, then calculated final price
+                priceDisplayHTML = `
+                    <p class="sticky-old-price">${priceInfo.calculatedOldPrice}</p>
+                    ${showProductLabel ? `<p class="sticky-product-label">${productLabel}</p>` : ''}
+                    <p class="sticky-current-price">${priceInfo.calculatedFinalPrice}</p>
+                `;
+            } else {
+                // Has discount but no label: show old price, label, discount, then final price
+                priceDisplayHTML = `
+                    ${priceInfo.oldPrice ? `<p class="sticky-old-price">${priceInfo.oldPrice}</p>` : ''}
+                    ${showProductLabel ? `<p class="sticky-product-label">${productLabel}</p>` : ''}
+                    ${priceInfo.discountPercentage ? `<p class="sticky-discount">${priceInfo.discountPercentage}</p>` : ''}
+                    <p class="sticky-current-price">${priceInfo.finalPrice}</p>
+                `;
+            }
+        } else {
+            // No discount: show label (if exists) and final price only
+            priceDisplayHTML = `
+                ${showProductLabel ? `<p class="sticky-product-label">${productLabel}</p>` : ''}
+                <p class="sticky-current-price">${priceInfo.finalPrice}</p>
+            `;
+        }
         
         // Create desktop sticky container
         stickyContainer = document.createElement('div');
@@ -880,34 +1429,46 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             
             <div class="sticky-product-actions">
                 <div class="sticky-price-container">
-                    ${oldPrice ? `<p class="sticky-old-price">${oldPrice}</p>` : ''}
-                    ${discount ? `<p class="sticky-discount">${discount}</p>` : ''}
-                    ${specialPrice ? `<p class="sticky-current-price">${specialPrice}</p>` : ''}
+                    ${priceDisplayHTML}
                 </div>
                 
                 <div class="sticky-quantity-container">
                     <span class="sticky-quantity-label">Cantidad:</span>
                     <div class="sticky-quantity-dropdown">
                         <select class="sticky-quantity-select">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                            <option value="6">6</option>
-                            <option value="7">7</option>
-                            <option value="8">8</option>
-                            <option value="9">9</option>
-                            <option value="10">10</option>
-                            <option value="+10">+10</option>
+                            ${createQuantityOptions(quantityConfig)}
                         </select>
-                        <input type="number" class="sticky-quantity-input" min="11" max="10000" placeholder="Cantidad">
+                        <input type="number" class="sticky-quantity-input" min="1" max="10000" placeholder="Cantidad">
                     </div>
                 </div>
                 
                 <button type="button" class="sticky-add-to-cart">Agregar al carrito</button>
             </div>
         `;
+        
+        // Build mobile price display HTML (order adapted to reference snippet)
+        let mobilePriceDisplayHTML = '';
+        if (priceInfo.hasDiscount) {
+            if (priceInfo.hasLabel && priceInfo.calculatedOldPrice) {
+                mobilePriceDisplayHTML = `
+                    ${showProductLabel ? `<p class="mobile-sticky-label">${productLabel}</p>` : ''}
+                    <p class="mobile-sticky-old-price">${priceInfo.calculatedOldPrice}</p>
+                    <p class="mobile-sticky-current-price">${priceInfo.calculatedFinalPrice}</p>
+                `;
+            } else {
+                mobilePriceDisplayHTML = `
+                    ${priceInfo.discountPercentage ? `<p class="mobile-sticky-discount">${priceInfo.discountPercentage}</p>` : ''}
+                    ${priceInfo.oldPrice ? `<p class="mobile-sticky-old-price">${priceInfo.oldPrice}</p>` : ''}
+                    ${showProductLabel ? `<p class="mobile-sticky-label">${productLabel}</p>` : ''}
+                    <p class="mobile-sticky-current-price">${priceInfo.finalPrice}</p>
+                `;
+            }
+        } else {
+            mobilePriceDisplayHTML = `
+                ${showProductLabel ? `<p class="mobile-sticky-label">${productLabel}</p>` : ''}
+                <p class="mobile-sticky-current-price">${priceInfo.finalPrice}</p>
+            `;
+        }
         
         // Create mobile sticky container
         mobileStickyContainer = document.createElement('div');
@@ -919,27 +1480,15 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                 </div>
                 
                 <div class="mobile-sticky-price">
-                    ${oldPrice ? `<p class="mobile-sticky-old-price">${oldPrice}</p>` : ''}
-                    ${discount ? `<p class="mobile-sticky-discount">${discount}</p>` : ''}
-                    ${specialPrice ? `<p class="mobile-sticky-current-price">${specialPrice}</p>` : ''}
+                    ${mobilePriceDisplayHTML}
                 </div>
                 
                 <div class="mobile-sticky-quantity">
                     <div class="mobile-quantity-dropdown">
                         <select class="mobile-quantity-select">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                            <option value="6">6</option>
-                            <option value="7">7</option>
-                            <option value="8">8</option>
-                            <option value="9">9</option>
-                            <option value="10">10</option>
-                            <option value="+10">+10</option>
+                            ${createQuantityOptions(quantityConfig)}
                         </select>
-                        <input type="number" class="mobile-quantity-input" min="11" max="10000" placeholder="Cantidad">
+                        <input type="number" class="mobile-quantity-input" min="1" max="10000" placeholder="Cantidad">
                     </div>
                 </div>
                 
@@ -954,6 +1503,12 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         
         // Set up event listeners
         setupEventListeners();
+        
+        // Start periodic image update check
+        startImageUpdateCheck();
+
+        // Keep dynamic discount styles
+        applyDiscountStyles();
     }
     
     function updateStickyImages(src, alt) {
@@ -976,27 +1531,141 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         }
     }
     
+    function startImageUpdateCheck() {
+        setInterval(() => {
+            const productImageElement = getProductImage();
+            if (productImageElement && productImageElement.src && productImageElement.src !== currentImageSrc) {
+                currentImageSrc = productImageElement.src;
+                updateStickyImages(productImageElement.src, productImageElement.alt);
+            }
+        }, 1000);
+    }
+
+    function styleDiscountElement(el) {
+        if (!el) return;
+        const text = el.textContent.trim().toUpperCase();
+
+        // Try to extract a pure percentage (e.g., "50%" from "50% OFF")
+        let keyText = text;
+        const percentMatch = text.match(/(\d+)%/);
+        if (percentMatch) {
+            keyText = percentMatch[1] + '%';
+        }
+
+        // Reset basic styles before applying
+        el.style.border = '';
+        el.style.backgroundColor = '';
+        el.style.fontWeight = '';
+        el.style.borderRadius = '';
+        el.style.color = '';
+
+        const setStyle = (borderColor, bgColor, textColor) => {
+            el.style.border = `1px solid ${borderColor}`;
+            el.style.backgroundColor = bgColor;
+            el.style.fontWeight = '600';
+            el.style.borderRadius = '6px';
+            el.style.color = textColor;
+        };
+
+        // NEW: explicit styles for "-80% 2da unidad", "-70% 2da unidad", "-60% 2da unidad", "-50% 2da unidad"
+        const rawLower = el.textContent.trim().toLowerCase();
+        if ([
+            '-80% 2da unidad',
+            '-70% 2da unidad',
+            '-60% 2da unidad',
+            '-50% 2da unidad'
+        ].includes(rawLower)) {
+            el.style.border = '1px solid #FFFFFF';
+            el.style.backgroundColor = '#64AE53';
+            el.style.fontWeight = '600';
+            el.style.borderRadius = '6px';
+            el.style.color = '#FFFFFF';
+            return;
+        }
+
+        // 2x1, 3x2, 4x3, 5x4
+        if (['2X1', '3X2', '4X3', '5X4'].includes(keyText)) {
+            setStyle('#EC2E30', '#FFEB3BF2', '#EC2E30');
+            return;
+        }
+
+        // 70%, 65%, 60%, 55%, 50%
+        if (['70%', '65%', '60%', '55%', '50%'].includes(keyText)) {
+            setStyle('#FFFFFF', '#EC2E30', '#FFFFFF');
+            return;
+        }
+
+        // 45%, 40%
+        if (['45%', '40%'].includes(keyText)) {
+            setStyle('#FFFFFF', '#AF53A2', '#FFFFFF');
+            return;
+        }
+
+        // 35%, 30%
+        if (['35%', '30%'].includes(keyText)) {
+            setStyle('#FFFFFF', '#F49F0A', '#FFFFFF');
+            return;
+        }
+
+        // 25%, 20%, 15%, 10%, 5%
+        if (['25%', '20%', '15%', '10%', '5%'].includes(keyText)) {
+            setStyle('#FFFFFF', '#20AFE4', '#FFFFFF');
+            return;
+        }
+
+        // 2da50, 2da60, 2da70, 2da80
+        if (['2DA50', '2DA60', '2DA70', '2DA80'].includes(keyText)) {
+            // Explicit styles for 2da50, 2da60, 2da70, 2da80
+            el.style.border = '1px solid #FFFFFF';
+            el.style.backgroundColor = '#64AE53';
+            el.style.fontWeight = '600';
+            el.style.borderRadius = '6px';
+            el.style.color = '#FFFFFF';
+            return;
+        }
+    }
+
+    function applyDiscountStyles() {
+        const elements = [
+            // Main page discount badge
+            document.querySelector('.special-price-discount'),
+            // Sticky desktop elements
+            document.querySelector('.sticky-discount'),
+            document.querySelector('.sticky-product-label'),
+            // Sticky mobile elements
+            document.querySelector('.mobile-sticky-discount'),
+            document.querySelector('.mobile-sticky-label')
+        ].filter(Boolean);
+
+        elements.forEach(styleDiscountElement);
+    }
+    
     function setupEventListeners() {
-        // Desktop event listeners
+        // Desktop functionality
         const quantitySelect = stickyContainer.querySelector('.sticky-quantity-select');
         const quantityInput = stickyContainer.querySelector('.sticky-quantity-input');
         const addToCartBtn = stickyContainer.querySelector('.sticky-add-to-cart');
         
-        // Mobile event listeners
+        // Mobile functionality
         const mobileQuantitySelect = mobileStickyContainer.querySelector('.mobile-quantity-select');
         const mobileQuantityInput = mobileStickyContainer.querySelector('.mobile-quantity-input');
         const mobileAddToCartBtn = mobileStickyContainer.querySelector('.mobile-add-to-cart');
         
+        // Get the plus option value for checking
+        const productLabel = getProductLabel();
+        const quantityConfig = getQuantityConfig(productLabel);
+        const plusOptionValue = quantityConfig.plusOption;
+        
         // Desktop functionality
         quantitySelect.addEventListener('change', function() {
-            if (this.value === '+10') {
+            if (this.value === plusOptionValue) {
                 this.style.display = 'none';
                 quantityInput.style.display = 'block';
                 quantityInput.focus();
                 quantityInput.value = '';
-                if (originalQtyInput) originalQtyInput.value = '1';
+                if (originalQtyInput) originalQtyInput.value = quantityConfig.defaultQty;
                 // Sync mobile
-                mobileQuantitySelect.value = '+10';
+                mobileQuantitySelect.value = plusOptionValue;
                 mobileQuantitySelect.style.display = 'none';
                 mobileQuantityInput.style.display = 'block';
                 mobileQuantityInput.value = '';
@@ -1008,7 +1677,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         });
         
         quantityInput.addEventListener('input', function() {
-            let value = parseInt(this.value) || 1;
+            let value = parseInt(this.value) || quantityConfig.defaultQty;
             if (value < 1) value = 1;
             if (value > 10000) value = 10000;
             this.value = value;
@@ -1018,8 +1687,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         });
         
         quantityInput.addEventListener('blur', function() {
-            const value = parseInt(this.value) || 1;
-            if (value >= 1 && value <= 10) {
+            const value = parseInt(this.value) || quantityConfig.defaultQty;
+            // Check if value is in the available options
+            if (quantityConfig.options.includes(value)) {
                 quantitySelect.value = value.toString();
                 quantitySelect.style.display = 'block';
                 this.style.display = 'none';
@@ -1032,14 +1702,14 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         
         // Mobile functionality
         mobileQuantitySelect.addEventListener('change', function() {
-            if (this.value === '+10') {
+            if (this.value === plusOptionValue) {
                 this.style.display = 'none';
                 mobileQuantityInput.style.display = 'block';
                 mobileQuantityInput.focus();
                 mobileQuantityInput.value = '';
-                if (originalQtyInput) originalQtyInput.value = '1';
+                if (originalQtyInput) originalQtyInput.value = quantityConfig.defaultQty;
                 // Sync desktop
-                quantitySelect.value = '+10';
+                quantitySelect.value = plusOptionValue;
                 quantitySelect.style.display = 'none';
                 quantityInput.style.display = 'block';
                 quantityInput.value = '';
@@ -1051,7 +1721,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         });
         
         mobileQuantityInput.addEventListener('input', function() {
-            let value = parseInt(this.value) || 1;
+            let value = parseInt(this.value) || quantityConfig.defaultQty;
             if (value < 1) value = 1;
             if (value > 10000) value = 10000;
             this.value = value;
@@ -1061,8 +1731,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         });
         
         mobileQuantityInput.addEventListener('blur', function() {
-            const value = parseInt(this.value) || 1;
-            if (value >= 1 && value <= 10) {
+            const value = parseInt(this.value) || quantityConfig.defaultQty;
+            // Check if value is in the available options
+            if (quantityConfig.options.includes(value)) {
                 mobileQuantitySelect.value = value.toString();
                 mobileQuantitySelect.style.display = 'block';
                 this.style.display = 'none';
@@ -1113,8 +1784,8 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         }
         
         function syncQuantityFromOriginal() {
-            const originalValue = parseInt(originalQtyInput.value) || 1;
-            if (originalValue <= 10) {
+            const originalValue = parseInt(originalQtyInput.value) || quantityConfig.defaultQty;
+            if (quantityConfig.options.includes(originalValue)) {
                 // Desktop
                 quantitySelect.value = originalValue.toString();
                 quantitySelect.style.display = 'block';
@@ -1125,12 +1796,12 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                 mobileQuantityInput.style.display = 'none';
             } else {
                 // Desktop
-                quantitySelect.value = '+10';
+                quantitySelect.value = plusOptionValue;
                 quantitySelect.style.display = 'none';
                 quantityInput.style.display = 'block';
                 quantityInput.value = originalValue;
                 // Mobile
-                mobileQuantitySelect.value = '+10';
+                mobileQuantitySelect.value = plusOptionValue;
                 mobileQuantitySelect.style.display = 'none';
                 mobileQuantityInput.style.display = 'block';
                 mobileQuantityInput.value = originalValue;
@@ -1141,25 +1812,33 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     function handleScroll() {
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
         const isMobile = window.matchMedia("(max-width: 768px)").matches;
-        const scrollThreshold = isMobile ? 300 : 500; // 300px for mobile, 500px for desktop
+        const scrollThreshold = isMobile ? 300 : 400; // 300px for mobile, 400px for desktop
         const shouldShow = scrollTop > scrollThreshold;
-        
+
         // Desktop sticky
         if (shouldShow && !isVisible) {
+            // Hide reservation button when float bar is showing
+            document.querySelectorAll('.btn-reserva').forEach(el => el.style.display = 'none');
             stickyContainer.classList.add('show');
             isVisible = true;
         } else if (!shouldShow && isVisible) {
             stickyContainer.classList.remove('show');
             isVisible = false;
+            // Show reservation button when float bar is hidden
+            document.querySelectorAll('.btn-reserva').forEach(el => el.style.display = 'flex');
         }
-        
+
         // Mobile sticky
         if (shouldShow && !isMobileVisible) {
+            // Hide reservation button when mobile float bar is showing
+            document.querySelectorAll('.btn-reserva').forEach(el => el.style.display = 'none');
             mobileStickyContainer.classList.add('show');
             isMobileVisible = true;
         } else if (!shouldShow && isMobileVisible) {
             mobileStickyContainer.classList.remove('show');
             isMobileVisible = false;
+            // Show reservation button when mobile float bar is hidden
+            document.querySelectorAll('.btn-reserva').forEach(el => el.style.display = 'flex');
         }
     }
     
@@ -1176,4 +1855,5 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 })();
 </script>
 <!-- END: Sticky Product Container Script -->
+</body>
 </html>
