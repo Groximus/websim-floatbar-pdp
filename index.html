@@ -785,6 +785,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     let isMobileVisible = false;
     let originalQtyInput;
     let originalForm;
+    let currentImageSrc = ''; // Track current image source
     
     function getProductImage() {
         // Try to get the product image with multiple attempts and fallbacks
@@ -972,6 +973,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         
         // Set up event listeners
         setupEventListeners();
+        
+        // Start periodic image update check
+        startImageUpdateCheck();
     }
     
     function updateStickyImages(src, alt) {
@@ -992,6 +996,16 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         if (mobileImageContainer && src) {
             mobileImageContainer.innerHTML = `<img src="${src}" alt="${alt}" loading="lazy">`;
         }
+    }
+    
+    function startImageUpdateCheck() {
+        setInterval(() => {
+            const productImageElement = getProductImage();
+            if (productImageElement && productImageElement.src && productImageElement.src !== currentImageSrc) {
+                currentImageSrc = productImageElement.src;
+                updateStickyImages(productImageElement.src, productImageElement.alt);
+            }
+        }, 1000);
     }
     
     function setupEventListeners() {
@@ -1159,7 +1173,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     function handleScroll() {
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
         const isMobile = window.matchMedia("(max-width: 768px)").matches;
-        const scrollThreshold = isMobile ? 300 : 450; // 300px for mobile, 450px for desktop
+        const scrollThreshold = isMobile ? 300 : 400; // 300px for mobile, 400px for desktop
         const shouldShow = scrollTop > scrollThreshold;
         
         // Desktop sticky
