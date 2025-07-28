@@ -926,6 +926,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                         ${discount ? `<p class="sticky-discount">${discount}</p>` : ''}
                         <p class="sticky-current-price">${specialPrice}</p>
                     ` : regularPrice ? `
+                        ${promotionLabel ? `<p class="sticky-promotion-label">${promotionLabel}</p>` : ''}
                         <p class="sticky-current-price">${regularPrice}</p>
                     ` : ''}
                 </div>
@@ -970,6 +971,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                         ${discount ? `<p class="mobile-sticky-discount">${discount}</p>` : ''}
                         <p class="mobile-sticky-current-price">${specialPrice}</p>
                     ` : regularPrice ? `
+                        ${promotionLabel ? `<p class="mobile-sticky-promotion-label">${promotionLabel}</p>` : ''}
                         <p class="mobile-sticky-current-price">${regularPrice}</p>
                     ` : ''}
                 </div>
