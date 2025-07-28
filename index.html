@@ -867,14 +867,41 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             hasDiscount: false
         };
         
-        // Get special price (offer price)
-        const specialPriceElement = document.querySelector('.special-price .price-wrapper.price-including-tax .price');
+        // Helper function to check if element is inside a related products section
+        function isInRelatedProducts(element) {
+            if (!element) return false;
+            let current = element;
+            while (current) {
+                if (current.getAttribute && current.getAttribute('aria-labelledby') === 'block-related-heading') {
+                    return true;
+                }
+                current = current.parentElement;
+            }
+            return false;
+        }
+        
+        // Get special price (offer price) - exclude related products
+        const specialPriceElements = document.querySelectorAll('.special-price .price-wrapper.price-including-tax .price');
+        let specialPriceElement = null;
+        for (const element of specialPriceElements) {
+            if (!isInRelatedProducts(element)) {
+                specialPriceElement = element;
+                break;
+            }
+        }
         if (specialPriceElement) {
             priceInfo.specialPrice = specialPriceElement.textContent.trim();
         }
         
-        // Get old price (regular price)
-        const oldPriceElement = document.querySelector('.old-price .price-wrapper.price-including-tax .price');
+        // Get old price (regular price) - exclude related products
+        const oldPriceElements = document.querySelectorAll('.old-price .price-wrapper.price-including-tax .price');
+        let oldPriceElement = null;
+        for (const element of oldPriceElements) {
+            if (!isInRelatedProducts(element)) {
+                oldPriceElement = element;
+                break;
+            }
+        }
         if (oldPriceElement) {
             priceInfo.oldPrice = oldPriceElement.textContent.trim();
         }
@@ -884,21 +911,53 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             priceInfo.hasDiscount = true;
             priceInfo.finalPrice = priceInfo.specialPrice;
             
-            // Get numeric values for calculation
-            const specialPriceAmount = document.querySelector('.special-price [data-price-amount]')?.getAttribute('data-price-amount');
-            const oldPriceAmount = document.querySelector('.old-price [data-price-amount]')?.getAttribute('data-price-amount');
+            // Get numeric values for calculation - exclude related products
+            const specialPriceAmountElements = document.querySelectorAll('.special-price [data-price-amount]');
+            const oldPriceAmountElements = document.querySelectorAll('.old-price [data-price-amount]');
             
-            if (specialPriceAmount && oldPriceAmount) {
-                const special = parseFloat(specialPriceAmount);
-                const old = parseFloat(oldPriceAmount);
+            let specialPriceAmountElement = null;
+            let oldPriceAmountElement = null;
+            
+            for (const element of specialPriceAmountElements) {
+                if (!isInRelatedProducts(element)) {
+                    specialPriceAmountElement = element;
+                    break;
+                }
+            }
+            
+            for (const element of oldPriceAmountElements) {
+                if (!isInRelatedProducts(element)) {
+                    oldPriceAmountElement = element;
+                    break;
+                }
+            }
+            
+            if (specialPriceAmountElement && oldPriceAmountElement) {
+                const special = parseFloat(specialPriceAmountElement.getAttribute('data-price-amount'));
+                const old = parseFloat(oldPriceAmountElement.getAttribute('data-price-amount'));
                 const discount = Math.round(((old - special) / old) * 100);
                 priceInfo.discountPercentage = `${discount}% OFF`;
             }
         } else {
-            // No discount, get final price
-            const finalPriceElement = document.querySelector('.price-box .price-wrapper.price-including-tax .price') ||
-                                    document.querySelector('.price-final_price .price-wrapper .price') ||
-                                    document.querySelector('.price-box .price');
+            // No discount, get final price - exclude related products
+            const finalPriceSelectors = [
+                '.price-box .price-wrapper.price-including-tax .price',
+                '.price-final_price .price-wrapper .price',
+                '.price-box .price'
+            ];
+            
+            let finalPriceElement = null;
+            for (const selector of finalPriceSelectors) {
+                const elements = document.querySelectorAll(selector);
+                for (const element of elements) {
+                    if (!isInRelatedProducts(element)) {
+                        finalPriceElement = element;
+                        break;
+                    }
+                }
+                if (finalPriceElement) break;
+            }
+            
             if (finalPriceElement) {
                 priceInfo.finalPrice = finalPriceElement.textContent.trim();
             }
