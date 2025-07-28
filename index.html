@@ -858,13 +858,28 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         return allowedLabels.includes(label);
     }
     
+    function getLabelDiscountPercentage(label) {
+        const discounts = {
+            '2x1': 50,
+            '3x2': 33.33,
+            '4x3': 25,
+            '2da50': 25,
+            '2da60': 30,
+            '2da70': 35,
+            '2da80': 40
+        };
+        return discounts[label] || 0;
+    }
+    
     function getPriceInfo() {
         const priceInfo = {
             specialPrice: '',
             oldPrice: '',
             finalPrice: '',
             discountPercentage: '',
-            hasDiscount: false
+            hasDiscount: false,
+            hasLabel: false,
+            calculatedOldPrice: ''
         };
         
         // Helper function to check if element is inside a related products section
@@ -879,6 +894,11 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             }
             return false;
         }
+        
+        // Check if there's a valid product label
+        const productLabel = getProductLabel();
+        const hasValidLabel = productLabel && isValidProductLabel(productLabel);
+        priceInfo.hasLabel = hasValidLabel;
         
         // Get special price (offer price) - exclude related products
         const specialPriceElements = document.querySelectorAll('.special-price .price-wrapper.price-including-tax .price');
@@ -907,7 +927,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         }
         
         // If we have both special and old price, calculate discount
-        if (priceInfo.specialPrice && priceInfo.oldPrice) {
+        if (priceInfo.specialPrice && priceInfo.oldPrice && !hasValidLabel) {
             priceInfo.hasDiscount = true;
             priceInfo.finalPrice = priceInfo.specialPrice;
             
@@ -960,6 +980,30 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             
             if (finalPriceElement) {
                 priceInfo.finalPrice = finalPriceElement.textContent.trim();
+                
+                // If there's a valid label, calculate artificial old price
+                if (hasValidLabel) {
+                    const discountPercentage = getLabelDiscountPercentage(productLabel);
+                    if (discountPercentage > 0) {
+                        // Extract numeric value from final price
+                        const finalPriceNumeric = parseFloat(priceInfo.finalPrice.replace(/[^\d,]/g, '').replace(',', '.'));
+                        if (!isNaN(finalPriceNumeric)) {
+                            // Calculate what the old price should be
+                            const calculatedOldPriceNumeric = finalPriceNumeric / (1 - discountPercentage / 100);
+                            
+                            // Format it similar to the original price format
+                            const formattedOldPrice = new Intl.NumberFormat('es-AR', {
+                                style: 'currency',
+                                currency: 'ARS',
+                                minimumFractionDigits: 0,
+                                maximumFractionDigits: 2
+                            }).format(calculatedOldPriceNumeric);
+                            
+                            priceInfo.calculatedOldPrice = formattedOldPrice;
+                            priceInfo.hasDiscount = true;
+                        }
+                    }
+                }
             }
         }
         
@@ -1006,13 +1050,22 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         // Build price display HTML
         let priceDisplayHTML = '';
         if (priceInfo.hasDiscount) {
-            // Has discount: show old price, label (if exists), discount, then final price
-            priceDisplayHTML = `
-                ${priceInfo.oldPrice ? `<p class="sticky-old-price">${priceInfo.oldPrice}</p>` : ''}
-                ${showProductLabel ? `<p class="sticky-product-label">${productLabel}</p>` : ''}
-                ${priceInfo.discountPercentage ? `<p class="sticky-discount">${priceInfo.discountPercentage}</p>` : ''}
-                <p class="sticky-current-price">${priceInfo.finalPrice}</p>
-            `;
+            if (priceInfo.hasLabel && priceInfo.calculatedOldPrice) {
+                // Has label: show calculated old price, label, then final price (no discount percentage)
+                priceDisplayHTML = `
+                    <p class="sticky-old-price">${priceInfo.calculatedOldPrice}</p>
+                    ${showProductLabel ? `<p class="sticky-product-label">${productLabel}</p>` : ''}
+                    <p class="sticky-current-price">${priceInfo.finalPrice}</p>
+                `;
+            } else {
+                // Has discount but no label: show old price, discount, then final price
+                priceDisplayHTML = `
+                    ${priceInfo.oldPrice ? `<p class="sticky-old-price">${priceInfo.oldPrice}</p>` : ''}
+                    ${showProductLabel ? `<p class="sticky-product-label">${productLabel}</p>` : ''}
+                    ${priceInfo.discountPercentage ? `<p class="sticky-discount">${priceInfo.discountPercentage}</p>` : ''}
+                    <p class="sticky-current-price">${priceInfo.finalPrice}</p>
+                `;
+            }
         } else {
             // No discount: show label (if exists) and final price only
             priceDisplayHTML = `
@@ -1065,13 +1118,22 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         // Build mobile price display HTML
         let mobilePriceDisplayHTML = '';
         if (priceInfo.hasDiscount) {
-            // Has discount: show old price, label (if exists), discount, then final price
-            mobilePriceDisplayHTML = `
-                ${priceInfo.oldPrice ? `<p class="mobile-sticky-old-price">${priceInfo.oldPrice}</p>` : ''}
-                ${showProductLabel ? `<p class="mobile-sticky-label">${productLabel}</p>` : ''}
-                ${priceInfo.discountPercentage ? `<p class="mobile-sticky-discount">${priceInfo.discountPercentage}</p>` : ''}
-                <p class="mobile-sticky-current-price">${priceInfo.finalPrice}</p>
-            `;
+            if (priceInfo.hasLabel && priceInfo.calculatedOldPrice) {
+                // Has label: show calculated old price, label, then final price (no discount percentage)
+                mobilePriceDisplayHTML = `
+                    <p class="mobile-sticky-old-price">${priceInfo.calculatedOldPrice}</p>
+                    ${showProductLabel ? `<p class="mobile-sticky-label">${productLabel}</p>` : ''}
+                    <p class="mobile-sticky-current-price">${priceInfo.finalPrice}</p>
+                `;
+            } else {
+                // Has discount but no label: show old price, discount, then final price
+                mobilePriceDisplayHTML = `
+                    ${priceInfo.oldPrice ? `<p class="mobile-sticky-old-price">${priceInfo.oldPrice}</p>` : ''}
+                    ${showProductLabel ? `<p class="mobile-sticky-label">${productLabel}</p>` : ''}
+                    ${priceInfo.discountPercentage ? `<p class="mobile-sticky-discount">${priceInfo.discountPercentage}</p>` : ''}
+                    <p class="mobile-sticky-current-price">${priceInfo.finalPrice}</p>
+                `;
+            }
         } else {
             // No discount: show label (if exists) and final price only
             mobilePriceDisplayHTML = `
