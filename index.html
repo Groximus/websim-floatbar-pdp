@@ -1015,12 +1015,59 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         return priceInfo;
     }
     
+    function getQuantityConfig(productLabel) {
+        const config = {
+            defaultQty: 1,
+            options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            plusOption: '+10'
+        };
+        
+        if (!productLabel || !isValidProductLabel(productLabel)) {
+            return config;
+        }
+        
+        switch(productLabel) {
+            case '2x1':
+            case '2da50':
+            case '2da60':
+            case '2da70':
+            case '2da80':
+                config.defaultQty = 2;
+                config.options = [2, 4, 6, 8, 10];
+                config.plusOption = '+20';
+                break;
+            case '3x2':
+                config.defaultQty = 3;
+                config.options = [3, 6, 9];
+                config.plusOption = '+30';
+                break;
+            case '4x3':
+                config.defaultQty = 4;
+                config.options = [4, 8];
+                config.plusOption = '+40';
+                break;
+        }
+        
+        return config;
+    }
+    
+    function createQuantityOptions(config) {
+        let optionsHTML = '';
+        config.options.forEach(qty => {
+            const selected = qty === config.defaultQty ? ' selected' : '';
+            optionsHTML += `<option value="${qty}"${selected}>${qty}</option>`;
+        });
+        optionsHTML += `<option value="${config.plusOption}">${config.plusOption}</option>`;
+        return optionsHTML;
+    }
+    
     function createStickyContainer() {
         // Extract product information from existing elements
         const productName = document.querySelector('[data-ui-id="page-title-wrapper"]')?.textContent?.trim() || '';
         const priceInfo = getPriceInfo();
         const productLabel = getProductLabel();
         const showProductLabel = productLabel && isValidProductLabel(productLabel);
+        const quantityConfig = getQuantityConfig(productLabel);
         
         // Get product image with retry mechanism
         let productImageElement = getProductImage();
@@ -1051,6 +1098,11 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         // Get original form and quantity input references
         originalForm = document.getElementById('product_addtocart_form');
         originalQtyInput = document.getElementById('qty');
+        
+        // Set original quantity input to match label default
+        if (originalQtyInput) {
+            originalQtyInput.value = quantityConfig.defaultQty;
+        }
         
         // Build price display HTML
         let priceDisplayHTML = '';
@@ -1100,17 +1152,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                     <span class="sticky-quantity-label">Cantidad:</span>
                     <div class="sticky-quantity-dropdown">
                         <select class="sticky-quantity-select">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                            <option value="6">6</option>
-                            <option value="7">7</option>
-                            <option value="8">8</option>
-                            <option value="9">9</option>
-                            <option value="10">10</option>
-                            <option value="+10">+10</option>
+                            ${createQuantityOptions(quantityConfig)}
                         </select>
                         <input type="number" class="sticky-quantity-input" min="1" max="10000" placeholder="Cantidad">
                     </div>
@@ -1163,17 +1205,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                 <div class="mobile-sticky-quantity">
                     <div class="mobile-quantity-dropdown">
                         <select class="mobile-quantity-select">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                            <option value="6">6</option>
-                            <option value="7">7</option>
-                            <option value="8">8</option>
-                            <option value="9">9</option>
-                            <option value="10">10</option>
-                            <option value="+10">+10</option>
+                            ${createQuantityOptions(quantityConfig)}
                         </select>
                         <input type="number" class="mobile-quantity-input" min="1" max="10000" placeholder="Cantidad">
                     </div>
@@ -1236,16 +1268,21 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         const mobileQuantityInput = mobileStickyContainer.querySelector('.mobile-quantity-input');
         const mobileAddToCartBtn = mobileStickyContainer.querySelector('.mobile-add-to-cart');
         
+        // Get the plus option value for checking
+        const productLabel = getProductLabel();
+        const quantityConfig = getQuantityConfig(productLabel);
+        const plusOptionValue = quantityConfig.plusOption;
+        
         // Desktop functionality
         quantitySelect.addEventListener('change', function() {
-            if (this.value === '+10') {
+            if (this.value === plusOptionValue) {
                 this.style.display = 'none';
                 quantityInput.style.display = 'block';
                 quantityInput.focus();
                 quantityInput.value = '';
-                if (originalQtyInput) originalQtyInput.value = '1';
+                if (originalQtyInput) originalQtyInput.value = quantityConfig.defaultQty;
                 // Sync mobile
-                mobileQuantitySelect.value = '+10';
+                mobileQuantitySelect.value = plusOptionValue;
                 mobileQuantitySelect.style.display = 'none';
                 mobileQuantityInput.style.display = 'block';
                 mobileQuantityInput.value = '';
@@ -1257,7 +1294,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         });
         
         quantityInput.addEventListener('input', function() {
-            let value = parseInt(this.value) || 1;
+            let value = parseInt(this.value) || quantityConfig.defaultQty;
             if (value < 1) value = 1;
             if (value > 10000) value = 10000;
             this.value = value;
@@ -1267,8 +1304,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         });
         
         quantityInput.addEventListener('blur', function() {
-            const value = parseInt(this.value) || 1;
-            if (value >= 1 && value <= 10) {
+            const value = parseInt(this.value) || quantityConfig.defaultQty;
+            // Check if value is in the available options
+            if (quantityConfig.options.includes(value)) {
                 quantitySelect.value = value.toString();
                 quantitySelect.style.display = 'block';
                 this.style.display = 'none';
@@ -1281,14 +1319,14 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         
         // Mobile functionality
         mobileQuantitySelect.addEventListener('change', function() {
-            if (this.value === '+10') {
+            if (this.value === plusOptionValue) {
                 this.style.display = 'none';
                 mobileQuantityInput.style.display = 'block';
                 mobileQuantityInput.focus();
                 mobileQuantityInput.value = '';
-                if (originalQtyInput) originalQtyInput.value = '1';
+                if (originalQtyInput) originalQtyInput.value = quantityConfig.defaultQty;
                 // Sync desktop
-                quantitySelect.value = '+10';
+                quantitySelect.value = plusOptionValue;
                 quantitySelect.style.display = 'none';
                 quantityInput.style.display = 'block';
                 quantityInput.value = '';
@@ -1300,7 +1338,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         });
         
         mobileQuantityInput.addEventListener('input', function() {
-            let value = parseInt(this.value) || 1;
+            let value = parseInt(this.value) || quantityConfig.defaultQty;
             if (value < 1) value = 1;
             if (value > 10000) value = 10000;
             this.value = value;
@@ -1310,8 +1348,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         });
         
         mobileQuantityInput.addEventListener('blur', function() {
-            const value = parseInt(this.value) || 1;
-            if (value >= 1 && value <= 10) {
+            const value = parseInt(this.value) || quantityConfig.defaultQty;
+            // Check if value is in the available options
+            if (quantityConfig.options.includes(value)) {
                 mobileQuantitySelect.value = value.toString();
                 mobileQuantitySelect.style.display = 'block';
                 this.style.display = 'none';
@@ -1362,8 +1401,8 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         }
         
         function syncQuantityFromOriginal() {
-            const originalValue = parseInt(originalQtyInput.value) || 1;
-            if (originalValue <= 10) {
+            const originalValue = parseInt(originalQtyInput.value) || quantityConfig.defaultQty;
+            if (quantityConfig.options.includes(originalValue)) {
                 // Desktop
                 quantitySelect.value = originalValue.toString();
                 quantitySelect.style.display = 'block';
@@ -1374,12 +1413,12 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                 mobileQuantityInput.style.display = 'none';
             } else {
                 // Desktop
-                quantitySelect.value = '+10';
+                quantitySelect.value = plusOptionValue;
                 quantitySelect.style.display = 'none';
                 quantityInput.style.display = 'block';
                 quantityInput.value = originalValue;
                 // Mobile
-                mobileQuantitySelect.value = '+10';
+                mobileQuantitySelect.value = plusOptionValue;
                 mobileQuantitySelect.style.display = 'none';
                 mobileQuantityInput.style.display = 'block';
                 mobileQuantityInput.value = originalValue;
