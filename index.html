@@ -879,7 +879,8 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             discountPercentage: '',
             hasDiscount: false,
             hasLabel: false,
-            calculatedOldPrice: ''
+            calculatedOldPrice: '',
+            calculatedFinalPrice: ''
         };
         
         // Helper function to check if element is inside a related products section
@@ -979,30 +980,34 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             }
             
             if (finalPriceElement) {
-                priceInfo.finalPrice = finalPriceElement.textContent.trim();
+                const originalPriceText = finalPriceElement.textContent.trim();
                 
-                // If there's a valid label, calculate artificial old price
+                // If there's a valid label, calculate discounted final price
                 if (hasValidLabel) {
                     const discountPercentage = getLabelDiscountPercentage(productLabel);
                     if (discountPercentage > 0) {
-                        // Extract numeric value from final price
-                        const finalPriceNumeric = parseFloat(priceInfo.finalPrice.replace(/[^\d,]/g, '').replace(',', '.'));
-                        if (!isNaN(finalPriceNumeric)) {
-                            // Calculate what the old price should be
-                            const calculatedOldPriceNumeric = finalPriceNumeric / (1 - discountPercentage / 100);
+                        // Extract numeric value from original price
+                        const originalPriceNumeric = parseFloat(originalPriceText.replace(/[^\d,]/g, '').replace(',', '.'));
+                        if (!isNaN(originalPriceNumeric)) {
+                            // Calculate the discounted final price
+                            const calculatedFinalPriceNumeric = originalPriceNumeric * (1 - discountPercentage / 100);
                             
-                            // Format it similar to the original price format
-                            const formattedOldPrice = new Intl.NumberFormat('es-AR', {
+                            // Format the discounted price similar to the original price format
+                            const formattedFinalPrice = new Intl.NumberFormat('es-AR', {
                                 style: 'currency',
                                 currency: 'ARS',
                                 minimumFractionDigits: 0,
                                 maximumFractionDigits: 2
-                            }).format(calculatedOldPriceNumeric);
+                            }).format(calculatedFinalPriceNumeric);
                             
-                            priceInfo.calculatedOldPrice = formattedOldPrice;
+                            priceInfo.calculatedOldPrice = originalPriceText; // Original price becomes "old" price
+                            priceInfo.calculatedFinalPrice = formattedFinalPrice + ' x un.'; // Discounted price with "x un."
+                            priceInfo.finalPrice = priceInfo.calculatedFinalPrice;
                             priceInfo.hasDiscount = true;
                         }
                     }
+                } else {
+                    priceInfo.finalPrice = originalPriceText;
                 }
             }
         }
@@ -1051,11 +1056,11 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         let priceDisplayHTML = '';
         if (priceInfo.hasDiscount) {
             if (priceInfo.hasLabel && priceInfo.calculatedOldPrice) {
-                // Has label: show calculated old price, label, then final price (no discount percentage)
+                // Has label: show original price as old price, label, then calculated final price
                 priceDisplayHTML = `
                     <p class="sticky-old-price">${priceInfo.calculatedOldPrice}</p>
                     ${showProductLabel ? `<p class="sticky-product-label">${productLabel}</p>` : ''}
-                    <p class="sticky-current-price">${priceInfo.finalPrice}</p>
+                    <p class="sticky-current-price">${priceInfo.calculatedFinalPrice}</p>
                 `;
             } else {
                 // Has discount but no label: show old price, discount, then final price
@@ -1119,11 +1124,11 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         let mobilePriceDisplayHTML = '';
         if (priceInfo.hasDiscount) {
             if (priceInfo.hasLabel && priceInfo.calculatedOldPrice) {
-                // Has label: show calculated old price, label, then final price (no discount percentage)
+                // Has label: show original price as old price, label, then calculated final price
                 mobilePriceDisplayHTML = `
                     <p class="mobile-sticky-old-price">${priceInfo.calculatedOldPrice}</p>
                     ${showProductLabel ? `<p class="mobile-sticky-label">${productLabel}</p>` : ''}
-                    <p class="mobile-sticky-current-price">${priceInfo.finalPrice}</p>
+                    <p class="mobile-sticky-current-price">${priceInfo.calculatedFinalPrice}</p>
                 `;
             } else {
                 // Has discount but no label: show old price, discount, then final price
