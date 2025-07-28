@@ -853,6 +853,11 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         return labelElement ? labelElement.textContent.trim() : '';
     }
     
+    function isValidProductLabel(label) {
+        const allowedLabels = ['2x1', '3x2', '4x3', '2da50', '2da60', '2da70', '2da80'];
+        return allowedLabels.includes(label);
+    }
+    
     function createStickyContainer() {
         // Extract product information from existing elements
         const productName = document.querySelector('[data-ui-id="page-title-wrapper"]')?.textContent?.trim() || '';
@@ -860,6 +865,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         const oldPrice = document.querySelector('.old-price .price')?.textContent?.trim() || '';
         const discount = document.querySelector('.special-price-discount')?.textContent?.trim() || '';
         const productLabel = getProductLabel();
+        const showProductLabel = productLabel && isValidProductLabel(productLabel);
         
         // If no special price, look for regular price
         let regularPrice = '';
@@ -917,11 +923,11 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                 <div class="sticky-price-container">
                     ${specialPrice ? `
                         ${oldPrice ? `<p class="sticky-old-price">${oldPrice}</p>` : ''}
-                        ${productLabel ? `<p class="sticky-product-label">${productLabel}</p>` : ''}
+                        ${showProductLabel ? `<p class="sticky-product-label">${productLabel}</p>` : ''}
                         ${discount ? `<p class="sticky-discount">${discount}</p>` : ''}
                         <p class="sticky-current-price">${specialPrice}</p>
                     ` : regularPrice ? `
-                        ${productLabel ? `<p class="sticky-product-label">${productLabel}</p>` : ''}
+                        ${showProductLabel ? `<p class="sticky-product-label">${productLabel}</p>` : ''}
                         <p class="sticky-current-price">${regularPrice}</p>
                     ` : ''}
                 </div>
@@ -962,11 +968,11 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                 <div class="mobile-sticky-price">
                     ${specialPrice ? `
                         ${oldPrice ? `<p class="mobile-sticky-old-price">${oldPrice}</p>` : ''}
-                        ${productLabel ? `<p class="mobile-sticky-label">${productLabel}</p>` : ''}
+                        ${showProductLabel ? `<p class="mobile-sticky-label">${productLabel}</p>` : ''}
                         ${discount ? `<p class="mobile-sticky-discount">${discount}</p>` : ''}
                         <p class="mobile-sticky-current-price">${specialPrice}</p>
                     ` : regularPrice ? `
-                        ${productLabel ? `<p class="mobile-sticky-label">${productLabel}</p>` : ''}
+                        ${showProductLabel ? `<p class="mobile-sticky-label">${productLabel}</p>` : ''}
                         <p class="mobile-sticky-current-price">${regularPrice}</p>
                     ` : ''}
                 </div>
