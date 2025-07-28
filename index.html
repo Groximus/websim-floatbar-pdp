@@ -855,7 +855,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         const discount = document.querySelector('.special-price-discount')?.textContent?.trim() || '';
         
         // Extract promotion labels
-        const labelElements = document.querySelectorAll('.product-label[data-label-type="promotion"]');
+        const labelElements = document.querySelectorAll('.label-wrapper .label-text');
         const validLabels = ['2x1', '3x2', '2da50', '2da60', '2da70', '2da80'];
         let promotionLabel = '';
         
