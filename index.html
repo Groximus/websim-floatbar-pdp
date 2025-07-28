@@ -113,11 +113,6 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     <h1 class="page-title">
         <span class="base" data-ui-id="page-title-wrapper" itemprop="name">con IVA 2 unidad 50% 1000</span>    </h1>
     </div>
-
-<div class="product-promotion-labels">
-    <span class="product-label" data-label-type="promotion">2x1</span>
-</div>
-
 <div class="product-info-stock-sku">
             <div class="stock available" title="Disponibilidad">
             <span>En stock</span>
@@ -468,13 +463,6 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     margin: 0;
 }
 
-.sticky-promotion-label {
-    font-size: 12px;
-    color: #8cc046;
-    font-weight: bold;
-    margin: 0;
-}
-
 .sticky-quantity-container {
     display: flex;
     align-items: center;
@@ -690,12 +678,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     line-height: 1.2;
 }
 
-.mobile-sticky-promotion-label {
-    font-size: 12px;
-    color: #8cc046;
-    font-weight: bold;
-    margin: 0;
-    line-height: 1.2;
+.mobile-sticky-quantity {
+    grid-row: 2;
+    grid-column: 1;
 }
 
 .mobile-quantity-dropdown {
@@ -854,18 +839,6 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         const oldPrice = document.querySelector('.old-price .price')?.textContent?.trim() || '';
         const discount = document.querySelector('.special-price-discount')?.textContent?.trim() || '';
         
-        // Extract promotion labels
-        const labelElements = document.querySelectorAll('.label-wrapper .label-text');
-        const validLabels = ['2x1', '3x2', '2da50', '2da60', '2da70', '2da80'];
-        let promotionLabel = '';
-        
-        labelElements.forEach(labelEl => {
-            const labelText = labelEl.textContent.trim();
-            if (validLabels.includes(labelText)) {
-                promotionLabel = labelText;
-            }
-        });
-        
         // If no special price, look for regular price
         let regularPrice = '';
         if (!specialPrice) {
@@ -922,11 +895,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                 <div class="sticky-price-container">
                     ${specialPrice ? `
                         ${oldPrice ? `<p class="sticky-old-price">${oldPrice}</p>` : ''}
-                        ${promotionLabel ? `<p class="sticky-promotion-label">${promotionLabel}</p>` : ''}
                         ${discount ? `<p class="sticky-discount">${discount}</p>` : ''}
                         <p class="sticky-current-price">${specialPrice}</p>
                     ` : regularPrice ? `
-                        ${promotionLabel ? `<p class="sticky-promotion-label">${promotionLabel}</p>` : ''}
                         <p class="sticky-current-price">${regularPrice}</p>
                     ` : ''}
                 </div>
@@ -967,11 +938,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                 <div class="mobile-sticky-price">
                     ${specialPrice ? `
                         ${oldPrice ? `<p class="mobile-sticky-old-price">${oldPrice}</p>` : ''}
-                        ${promotionLabel ? `<p class="mobile-sticky-promotion-label">${promotionLabel}</p>` : ''}
                         ${discount ? `<p class="mobile-sticky-discount">${discount}</p>` : ''}
                         <p class="mobile-sticky-current-price">${specialPrice}</p>
                     ` : regularPrice ? `
-                        ${promotionLabel ? `<p class="mobile-sticky-promotion-label">${promotionLabel}</p>` : ''}
                         <p class="mobile-sticky-current-price">${regularPrice}</p>
                     ` : ''}
                 </div>
