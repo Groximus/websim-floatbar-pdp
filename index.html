@@ -1431,23 +1431,31 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         const isMobile = window.matchMedia("(max-width: 768px)").matches;
         const scrollThreshold = isMobile ? 300 : 400; // 300px for mobile, 400px for desktop
         const shouldShow = scrollTop > scrollThreshold;
-        
+
         // Desktop sticky
         if (shouldShow && !isVisible) {
+            // Hide reservation button when float bar is showing
+            document.querySelectorAll('.btn-reserva').forEach(el => el.style.display = 'none');
             stickyContainer.classList.add('show');
             isVisible = true;
         } else if (!shouldShow && isVisible) {
             stickyContainer.classList.remove('show');
             isVisible = false;
+            // Show reservation button when float bar is hidden
+            document.querySelectorAll('.btn-reserva').forEach(el => el.style.display = 'flex');
         }
-        
+
         // Mobile sticky
         if (shouldShow && !isMobileVisible) {
+            // Hide reservation button when mobile float bar is showing
+            document.querySelectorAll('.btn-reserva').forEach(el => el.style.display = 'none');
             mobileStickyContainer.classList.add('show');
             isMobileVisible = true;
         } else if (!shouldShow && isMobileVisible) {
             mobileStickyContainer.classList.remove('show');
             isMobileVisible = false;
+            // Show reservation button when mobile float bar is hidden
+            document.querySelectorAll('.btn-reserva').forEach(el => el.style.display = 'flex');
         }
     }
     
