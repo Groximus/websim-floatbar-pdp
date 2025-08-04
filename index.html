@@ -848,11 +848,13 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     }
     
     function getProductLabel() {
+        // Search for promo labels anywhere inside a .gallery-wrapper
         const promoRegex = /\b(2x1|3x2|4x3|2da50|2da60|2da70|2da80)\b/i;
-        // look for any .label-text under .gallery-wrapper
-        const labels = document.querySelectorAll('.gallery-wrapper .label-text');
-        for (const el of labels) {
-            const txt = el.textContent.trim();
+        const labelEls = document.querySelectorAll('.label-text');
+        for (const labelEl of labelEls) {
+            // only consider if it's nested under .gallery-wrapper at any depth
+            if (!labelEl.closest('.gallery-wrapper')) continue;
+            const txt = labelEl.textContent.trim();
             const match = txt.match(promoRegex);
             if (match) {
                 return match[1].toLowerCase();
@@ -862,7 +864,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     }
     
     function isValidProductLabel(label) {
-        const allowedLabels = ['2x1', '3x2', '4x3', '2da50', '2da60', '2da70', '2da80'];
+        const allowedLabels = ['2x1','3x2','4x3','2da50','2da60','2da70','2da80'];
         return allowedLabels.includes(label);
     }
     
