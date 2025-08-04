@@ -796,6 +796,22 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 <!-- START: Sticky Product Container Script -->
 <script>
 (function() {
+    // BEGIN: Promotion label detection explanation
+    /**
+     * Detects product promotion labels for the floatbar:
+     * 1. Searches for an element '.label-wrapper .label-text' and reads its text
+     *    (e.g., "2x1", "3x2", "4x3", "2da50", "2da60", "2da70", "2da80").
+     * 2. isValidProductLabel(label) checks whether the found label is in the allowed list.
+     * 3. getLabelDiscountPercentage(label) maps the label to its discount percentage.
+     * 4. getQuantityConfig(label) adjusts:
+     *      - defaultQty (e.g., 2 for "2x1", 3 for "3x2", etc.)
+     *      - options list to multiples of that base (e.g., [2,4,6] for "2x1")
+     *      - plusOption to match (e.g., "+20" for "2x1", "+30" for "3x2").
+     * 
+     * These configurations drive:
+     * - How the old and new prices are calculated and displayed (including the "x un." suffix when using labels)
+     * - Which quantities appear by default in the desktop and mobile sticky bars.
+     */
     let stickyContainer;
     let mobileStickyContainer;
     let isVisible = false;
@@ -848,23 +864,13 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     }
     
     function getProductLabel() {
-        // Search for promo labels anywhere inside a .gallery-wrapper
-        const promoRegex = /\b(2x1|3x2|4x3|2da50|2da60|2da70|2da80)\b/i;
-        const labelEls = document.querySelectorAll('.label-text');
-        for (const labelEl of labelEls) {
-            // only consider if it's nested under .gallery-wrapper at any depth
-            if (!labelEl.closest('.gallery-wrapper')) continue;
-            const txt = labelEl.textContent.trim();
-            const match = txt.match(promoRegex);
-            if (match) {
-                return match[1].toLowerCase();
-            }
-        }
-        return '';
+        // Look for label elements
+        const labelElement = document.querySelector('.label-wrapper .label-text');
+        return labelElement ? labelElement.textContent.trim() : '';
     }
     
     function isValidProductLabel(label) {
-        const allowedLabels = ['2x1','3x2','4x3','2da50','2da60','2da70','2da80'];
+        const allowedLabels = ['2x1', '3x2', '4x3', '2da50', '2da60', '2da70', '2da80'];
         return allowedLabels.includes(label);
     }
     
