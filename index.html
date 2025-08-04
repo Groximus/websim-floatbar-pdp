@@ -864,22 +864,28 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     }
     
     function getProductLabel() {
-        // Look for label elements
-        const labelElement = document.querySelector('.label-wrapper .label-text');
-        if (!labelElement) return '';
+        // Look for all label elements
+        const labelElements = document.querySelectorAll('.label-wrapper .label-text');
+        if (labelElements.length === 0) return '';
         
-        // Check if the label element is inside a gallery-wrapper element
-        let current = labelElement;
-        let isInsideGalleryWrapper = false;
-        while (current) {
-            if (current.classList && current.classList.contains('gallery-wrapper')) {
-                isInsideGalleryWrapper = true;
-                break;
+        // Check each label element to see if it's inside a gallery-wrapper element
+        for (const labelElement of labelElements) {
+            let current = labelElement;
+            let isInsideGalleryWrapper = false;
+            while (current) {
+                if (current.classList && current.classList.contains('gallery-wrapper')) {
+                    isInsideGalleryWrapper = true;
+                    break;
+                }
+                current = current.parentElement;
             }
-            current = current.parentElement;
+            
+            if (isInsideGalleryWrapper) {
+                return labelElement.textContent.trim();
+            }
         }
         
-        return isInsideGalleryWrapper ? labelElement.textContent.trim() : '';
+        return '';
     }
     
     function isValidProductLabel(label) {
