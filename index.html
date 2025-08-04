@@ -848,22 +848,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     }
     
     function getProductLabel() {
-        const labelElements = document.querySelectorAll('.label-text');
-        for (const el of labelElements) {
-            let node = el;
-            while (node) {
-                if (
-                    node.classList &&
-                    Array.from(node.classList).some(
-                        cls => cls.toLowerCase().includes('fotorama')
-                    )
-                ) {
-                    return el.textContent.trim();
-                }
-                node = node.parentElement;
-            }
-        }
-        return '';
+        // Only detect promotional labels inside the gallery-wrapper
+        const labelElement = document.querySelector('.gallery-wrapper .label-text');
+        return labelElement ? labelElement.textContent.trim() : '';
     }
     
     function isValidProductLabel(label) {
