@@ -799,7 +799,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     // BEGIN: Promotion label detection explanation
     /**
      * Detects product promotion labels for the floatbar:
-     * 1. Searches for an element '.label-wrapper .label-text' and reads its text
+     * 1. Searches for an element '.label-wrapper .label-text' within '.fotorama__stage__shaft' and reads its text
      *    (e.g., "2x1", "3x2", "4x3", "2da50", "2da60", "2da70", "2da80").
      * 2. isValidProductLabel(label) checks whether the found label is in the allowed list.
      * 3. getLabelDiscountPercentage(label) maps the label to its discount percentage.
@@ -864,28 +864,9 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     }
     
     function getProductLabel() {
-        // Look for all label elements
-        const labelElements = document.querySelectorAll('.label-wrapper .label-text');
-        if (labelElements.length === 0) return '';
-        
-        // Check each label element to see if it's inside a gallery-wrapper element
-        for (const labelElement of labelElements) {
-            let current = labelElement;
-            let isInsideGalleryWrapper = false;
-            while (current) {
-                if (current.classList && current.classList.contains('gallery-wrapper')) {
-                    isInsideGalleryWrapper = true;
-                    break;
-                }
-                current = current.parentElement;
-            }
-            
-            if (isInsideGalleryWrapper) {
-                return labelElement.textContent.trim();
-            }
-        }
-        
-        return '';
+        // Look for label elements within the fotorama stage shaft
+        const labelElement = document.querySelector('.fotorama__stage__shaft .label-wrapper .label-text');
+        return labelElement ? labelElement.textContent.trim() : '';
     }
     
     function isValidProductLabel(label) {
@@ -904,150 +885,6 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             '2da80': 40
         };
         return discounts[label] || 0;
-    }
-    
-    function getPriceInfo() {
-        const priceInfo = {
-            specialPrice: '',
-            oldPrice: '',
-            finalPrice: '',
-            discountPercentage: '',
-            hasDiscount: false,
-            hasLabel: false,
-            calculatedOldPrice: '',
-            calculatedFinalPrice: ''
-        };
-        
-        // Helper function to check if element is inside a related products section
-        function isInRelatedProducts(element) {
-            if (!element) return false;
-            let current = element;
-            while (current) {
-                if (current.getAttribute && current.getAttribute('aria-labelledby') === 'block-related-heading') {
-                    return true;
-                }
-                current = current.parentElement;
-            }
-            return false;
-        }
-        
-        // Check if there's a valid product label
-        const productLabel = getProductLabel();
-        const hasValidLabel = productLabel && isValidProductLabel(productLabel);
-        priceInfo.hasLabel = hasValidLabel;
-        
-        // Get special price (offer price) - exclude related products
-        const specialPriceElements = document.querySelectorAll('.special-price .price-wrapper.price-including-tax .price');
-        let specialPriceElement = null;
-        for (const element of specialPriceElements) {
-            if (!isInRelatedProducts(element)) {
-                specialPriceElement = element;
-                break;
-            }
-        }
-        if (specialPriceElement) {
-            priceInfo.specialPrice = specialPriceElement.textContent.trim();
-        }
-        
-        // Get old price (regular price) - exclude related products
-        const oldPriceElements = document.querySelectorAll('.old-price .price-wrapper.price-including-tax .price');
-        let oldPriceElement = null;
-        for (const element of oldPriceElements) {
-            if (!isInRelatedProducts(element)) {
-                oldPriceElement = element;
-                break;
-            }
-        }
-        if (oldPriceElement) {
-            priceInfo.oldPrice = oldPriceElement.textContent.trim();
-        }
-        
-        // If we have both special and old price, calculate discount
-        if (priceInfo.specialPrice && priceInfo.oldPrice && !hasValidLabel) {
-            priceInfo.hasDiscount = true;
-            priceInfo.finalPrice = priceInfo.specialPrice;
-            
-            // Get numeric values for calculation - exclude related products
-            const specialPriceAmountElements = document.querySelectorAll('.special-price [data-price-amount]');
-            const oldPriceAmountElements = document.querySelectorAll('.old-price [data-price-amount]');
-            
-            let specialPriceAmountElement = null;
-            let oldPriceAmountElement = null;
-            
-            for (const element of specialPriceAmountElements) {
-                if (!isInRelatedProducts(element)) {
-                    specialPriceAmountElement = element;
-                    break;
-                }
-            }
-            
-            for (const element of oldPriceAmountElements) {
-                if (!isInRelatedProducts(element)) {
-                    oldPriceAmountElement = element;
-                    break;
-                }
-            }
-            
-            if (specialPriceAmountElement && oldPriceAmountElement) {
-                const special = parseFloat(specialPriceAmountElement.getAttribute('data-price-amount'));
-                const old = parseFloat(oldPriceAmountElement.getAttribute('data-price-amount'));
-                const discount = Math.round(((old - special) / old) * 100);
-                priceInfo.discountPercentage = `${discount}% OFF`;
-            }
-        } else {
-            // No discount, get final price - exclude related products
-            const finalPriceSelectors = [
-                '.price-box .price-wrapper.price-including-tax .price',
-                '.price-final_price .price-wrapper .price',
-                '.price-box .price'
-            ];
-            
-            let finalPriceElement = null;
-            for (const selector of finalPriceSelectors) {
-                const elements = document.querySelectorAll(selector);
-                for (const element of elements) {
-                    if (!isInRelatedProducts(element)) {
-                        finalPriceElement = element;
-                        break;
-                    }
-                }
-                if (finalPriceElement) break;
-            }
-            
-            if (finalPriceElement) {
-                const originalPriceText = finalPriceElement.textContent.trim();
-                
-                // If there's a valid label, calculate discounted final price
-                if (hasValidLabel) {
-                    const discountPercentage = getLabelDiscountPercentage(productLabel);
-                    if (discountPercentage > 0) {
-                        // Extract numeric value from original price
-                        const originalPriceNumeric = parseFloat(originalPriceText.replace(/[^\d,]/g, '').replace(',', '.'));
-                        if (!isNaN(originalPriceNumeric)) {
-                            // Calculate the discounted final price
-                            const calculatedFinalPriceNumeric = originalPriceNumeric * (1 - discountPercentage / 100);
-                            
-                            // Format the discounted price similar to the original price format
-                            const formattedFinalPrice = new Intl.NumberFormat('es-AR', {
-                                style: 'currency',
-                                currency: 'ARS',
-                                minimumFractionDigits: 0,
-                                maximumFractionDigits: 2
-                            }).format(calculatedFinalPriceNumeric);
-                            
-                            priceInfo.calculatedOldPrice = originalPriceText; // Original price becomes "old" price
-                            priceInfo.calculatedFinalPrice = formattedFinalPrice + ' x un.'; // Discounted price with "x un."
-                            priceInfo.finalPrice = priceInfo.calculatedFinalPrice;
-                            priceInfo.hasDiscount = true;
-                        }
-                    }
-                } else {
-                    priceInfo.finalPrice = originalPriceText;
-                }
-            }
-        }
-        
-        return priceInfo;
     }
     
     function getQuantityConfig(productLabel) {
