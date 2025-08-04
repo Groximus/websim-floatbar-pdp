@@ -799,7 +799,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     // BEGIN: Promotion label detection explanation
     /**
      * Detects product promotion labels for the floatbar:
-     * 1. Searches for an element '.label-wrapper .label-text' inside any '.fotorama__stage__shaft' and reads its text
+     * 1. Searches for an element '.label-wrapper .label-text' and reads its text
      *    (e.g., "2x1", "3x2", "4x3", "2da50", "2da60", "2da70", "2da80").
      * 2. isValidProductLabel(label) checks whether the found label is in the allowed list.
      * 3. getLabelDiscountPercentage(label) maps the label to its discount percentage.
@@ -864,8 +864,8 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     }
     
     function getProductLabel() {
-        // Look for label elements only inside the active gallery stage container
-        const labelElement = document.querySelector('.fotorama__stage__shaft .label-wrapper .label-text');
+        // Only look for labels inside a visible prlabel-container
+        const labelElement = document.querySelector('.prlabel-container.view .label-wrapper .label-text');
         return labelElement ? labelElement.textContent.trim() : '';
     }
     
