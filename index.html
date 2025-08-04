@@ -1007,12 +1007,12 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                         if (!isNaN(originalPriceNumeric)) {
                             // Calculate the discounted final price
                             const calculatedFinalPriceNumeric = originalPriceNumeric * (1 - discountPercentage / 100);
-                            
-                            // Format the discounted price similar to the original price format
+
+                            // Format the discounted price with two decimal places always
                             const formattedFinalPrice = new Intl.NumberFormat('es-AR', {
                                 style: 'currency',
                                 currency: 'ARS',
-                                minimumFractionDigits: 0,
+                                minimumFractionDigits: 2,
                                 maximumFractionDigits: 2
                             }).format(calculatedFinalPriceNumeric);
                             
