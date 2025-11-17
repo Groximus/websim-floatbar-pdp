@@ -1268,6 +1268,12 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             }
         }, 1000);
     }
+
+    // Helper: remove cents from ARS formatted prices (e.g., "$ 1.000,00" -> "$ 1.000")
+    function stripCents(value) {
+        if (typeof value !== 'string') return value;
+        return value.replace(/,\d{2}(?=(\D|$))/g, '');
+    }
     
     function setupEventListeners() {
         // Desktop event listeners
