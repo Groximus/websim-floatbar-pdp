@@ -372,7 +372,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     right: 0;
     background: white;
     border-top: 1px solid #e0e0e0;
-    padding: 15px 10%;
+    padding: 8px 10%;
     z-index: 700;
     transform: translateY(100%);
     transition: transform 0.3s ease-in-out, box-shadow 0.1s ease-in-out 0.3s;
@@ -384,7 +384,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 
 .sticky-product-container.show {
     transform: translateY(0);
-    box-shadow: 0 0 13px 0px grey;
+    box-shadow: 0 0 13px 0px #c0c0c0;
     transition: transform 0.3s ease-in-out, box-shadow 0.1s ease-in-out;
 }
 
@@ -622,7 +622,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     right: 0;
     background: white;
     border-top: 1px solid #e0e0e0;
-    padding: 15px 10%;
+    padding: 8px 10%;
     z-index: 700;
     transform: translateY(100%);
     transition: transform 0.3s ease-in-out, box-shadow 0.1s ease-in-out 0.3s;
@@ -631,7 +631,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 
 .mobile-sticky-product-container.show {
     transform: translateY(0);
-    box-shadow: 0 0 13px 0px grey;
+    box-shadow: 0 0 13px 0px #c0c0c0;
     transition: transform 0.3s ease-in-out, box-shadow 0.1s ease-in-out;
 }
 
@@ -1131,16 +1131,15 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             if (priceInfo.hasLabel && priceInfo.calculatedOldPrice) {
                 // Has label: show original price as old price, label, then calculated final price
                 priceDisplayHTML = `
-                    <p class="sticky-old-price">${priceInfo.calculatedOldPrice}</p>
                     ${showProductLabel ? `<p class="sticky-product-label">${productLabel}</p>` : ''}
                     <p class="sticky-current-price">${priceInfo.calculatedFinalPrice}</p>
                 `;
             } else {
-                // Has discount but no label: show old price, discount, then final price
+                // Has discount but no label: show discount, old price, then final price
                 priceDisplayHTML = `
+                    ${priceInfo.discountPercentage ? `<p class="sticky-discount">${priceInfo.discountPercentage}</p>` : ''}
                     ${priceInfo.oldPrice ? `<p class="sticky-old-price">${priceInfo.oldPrice}</p>` : ''}
                     ${showProductLabel ? `<p class="sticky-product-label">${productLabel}</p>` : ''}
-                    ${priceInfo.discountPercentage ? `<p class="sticky-discount">${priceInfo.discountPercentage}</p>` : ''}
                     <p class="sticky-current-price">${priceInfo.finalPrice}</p>
                 `;
             }
@@ -1189,16 +1188,15 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             if (priceInfo.hasLabel && priceInfo.calculatedOldPrice) {
                 // Has label: show original price as old price, label, then calculated final price
                 mobilePriceDisplayHTML = `
-                    <p class="mobile-sticky-old-price">${priceInfo.calculatedOldPrice}</p>
                     ${showProductLabel ? `<p class="mobile-sticky-label">${productLabel}</p>` : ''}
                     <p class="mobile-sticky-current-price">${priceInfo.calculatedFinalPrice}</p>
                 `;
             } else {
-                // Has discount but no label: show old price, discount, then final price
+                // Has discount but no label: show discount, old price, then final price
                 mobilePriceDisplayHTML = `
+                    ${priceInfo.discountPercentage ? `<p class="mobile-sticky-discount">${priceInfo.discountPercentage}</p>` : ''}
                     ${priceInfo.oldPrice ? `<p class="mobile-sticky-old-price">${priceInfo.oldPrice}</p>` : ''}
                     ${showProductLabel ? `<p class="mobile-sticky-label">${productLabel}</p>` : ''}
-                    ${priceInfo.discountPercentage ? `<p class="mobile-sticky-discount">${priceInfo.discountPercentage}</p>` : ''}
                     <p class="mobile-sticky-current-price">${priceInfo.finalPrice}</p>
                 `;
             }
