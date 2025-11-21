@@ -1050,7 +1050,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     /**
      * Detects product promotion labels for the floatbar:
      * 1. Searches for an element '.label-wrapper .label-text' and reads its text
-     *    (e.g., "2x1", "3x2", "4x3", "-50% 2da unidad", "-60% 2da unidad", "-70% 2da unidad", "-80% 2da unidad").
+     *    (e.g., "2x1", "3x2", "4x3", "2da50", "2da60", "2da70", "2da80").
      * 2. isValidProductLabel(label) checks whether the found label is in the allowed list.
      * 3. getLabelDiscountPercentage(label) maps the label to its discount percentage.
      * 4. getQuantityConfig(label) adjusts:
@@ -1120,19 +1120,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     }
     
     function isValidProductLabel(label) {
-        const allowedLabels = [
-            '2x1',
-            '3x2',
-            '4x3',
-            '2da50',
-            '2da60',
-            '2da70',
-            '2da80',
-            '-50% 2da unidad',
-            '-60% 2da unidad',
-            '-70% 2da unidad',
-            '-80% 2da unidad'
-        ];
+        const allowedLabels = ['2x1', '3x2', '4x3', '2da50', '2da60', '2da70', '2da80'];
         return allowedLabels.includes(label);
     }
     
@@ -1144,11 +1132,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             '2da50': 25,
             '2da60': 30,
             '2da70': 35,
-            '2da80': 40,
-            '-50% 2da unidad': 25,
-            '-60% 2da unidad': 30,
-            '-70% 2da unidad': 35,
-            '-80% 2da unidad': 40
+            '2da80': 40
         };
         return discounts[label] || 0;
     }
@@ -1239,7 +1223,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                 const special = parseFloat(specialPriceAmountElement.getAttribute('data-price-amount'));
                 const old = parseFloat(oldPriceAmountElement.getAttribute('data-price-amount'));
                 const discount = Math.round(((old - special) / old) * 100);
-                priceInfo.discountPercentage = `${discount}%`;
+                priceInfo.discountPercentage = `${discount}% OFF`;
             }
         } else {
             // No discount, get final price - exclude related products
@@ -1314,10 +1298,6 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             case '2da60':
             case '2da70':
             case '2da80':
-            case '-50% 2da unidad':
-            case '-60% 2da unidad':
-            case '-70% 2da unidad':
-            case '-80% 2da unidad':
                 config.defaultQty = 2;
                 config.options = [2, 4, 6, 8, 10];
                 config.plusOption = '+20';
