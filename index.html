@@ -1223,7 +1223,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
                 const special = parseFloat(specialPriceAmountElement.getAttribute('data-price-amount'));
                 const old = parseFloat(oldPriceAmountElement.getAttribute('data-price-amount'));
                 const discount = Math.round(((old - special) / old) * 100);
-                priceInfo.discountPercentage = `${discount}% OFF`;
+                priceInfo.discountPercentage = `${discount}%`;
             }
         } else {
             // No discount, get final price - exclude related products
