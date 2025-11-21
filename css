@@ -13,13 +13,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(15px, 2vw, 30px);
+    gap: clamp(15px, 2vw, 45px);
 }
 /* ... existing code ... */
 .sticky-product-actions {
     display: flex;
     align-items: center;
-    gap: clamp(10px, 1.5vw, 20px);
+    gap: clamp(10px, 1.5vw, 45px);
     flex: 0 0 auto;
     justify-content: center;
 }
@@ -28,7 +28,42 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto;
-    gap: clamp(10px, 2vw, 30px);
+    gap: clamp(10px, 2vw, 45px);
+    align-items: center;
+}
+/* ... existing code ... */
+
+/* ... existing code ... */
+.sticky-product-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    padding: 15px 5%;
+    z-index: 700;
+    transform: translateY(100%);
+    transition: transform 0.3s ease-in-out, box-shadow 0.1s ease-in-out 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(15px, 2vw, 45px);
+}
+/* ... existing code ... */
+.sticky-product-actions {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.5vw, 45px);
+    flex: 0 0 auto;
+    justify-content: center;
+}
+/* ... existing code ... */
+.mobile-sticky-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: clamp(10px, 2vw, 45px);
     align-items: center;
 }
 /* ... existing code ... */
