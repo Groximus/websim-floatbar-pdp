@@ -461,7 +461,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     color: #0d542b ;
     font-weight: 600;
     margin: 0;
-    padding: 4px 10px;
+    padding: 0.15rem 0.62rem;
 }
 
 .sticky-product-label {
@@ -469,7 +469,6 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     color: #0d542b;
     font-weight: bold;
     margin: 0;
-    padding: 4px 10px;
 }
 
 .sticky-quantity-container {
@@ -690,7 +689,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     font-weight: 600;
     margin: 0;
     line-height: 1.2;
-    padding: 4px 10px;
+    padding: 0.15rem 0.62rem;
 }
 
 .mobile-sticky-label {
@@ -699,7 +698,6 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     font-weight: bold;
     margin: 0;
     line-height: 1.2;
-    padding: 4px 10px;
 }
 
 .mobile-sticky-quantity {
@@ -1299,49 +1297,47 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         el.style.backgroundColor = '';
         el.style.fontWeight = '';
         el.style.borderRadius = '';
-        el.style.color = '';
 
-        const setStyle = (borderColor, bgColor, textColor) => {
+        const setStyle = (borderColor, bgColor) => {
             el.style.border = `2px solid ${borderColor}`;
             el.style.backgroundColor = bgColor;
             el.style.fontWeight = '600';
             el.style.borderRadius = '2rem';
-            el.style.color = textColor;
         };
 
         // 2x1, 3x2, 4x3, 5x4
         if (['2X1', '3X2', '4X3', '5X4'].includes(keyText)) {
-            setStyle('#EC2E30', '#FFEB3BF2', '#EC2E30');
+            setStyle('#EC2E30', '#FFEB3BF2');
             return;
         }
 
         // 70%, 65%, 60%, 55%, 50%
         if (['70%', '65%', '60%', '55%', '50%'].includes(keyText)) {
-            setStyle('#FFFFFF', '#EC2E30', '#FFFFFF');
+            setStyle('#FFFFFF', '#EC2E30');
             return;
         }
 
         // 45%, 40%
         if (['45%', '40%'].includes(keyText)) {
-            setStyle('#FFFFFF', '#AF53A2', '#FFFFFF');
+            setStyle('#FFFFFF', '#AF53A2');
             return;
         }
 
         // 35%, 30%
         if (['35%', '30%'].includes(keyText)) {
-            setStyle('#FFFFFF', '#F49F0A', '#FFFFFF');
+            setStyle('#FFFFFF', '#F49F0A');
             return;
         }
 
         // 25%, 20%, 15%, 10%, 5%
         if (['25%', '20%', '15%', '10%', '5%'].includes(keyText)) {
-            setStyle('#FFFFFF', '#20AFE4', '#FFFFFF');
+            setStyle('#FFFFFF', '#20AFE4');
             return;
         }
 
         // 2da50, 2da60, 2da70, 2da80
         if (['2DA50', '2DA60', '2DA70', '2DA80'].includes(keyText)) {
-            setStyle('#FFFFFF', '#64AE53', '#FFFFFF');
+            setStyle('#FFFFFF', '#64AE53');
             return;
         }
     }
