@@ -407,7 +407,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
 .sticky-product-info {
     display: flex;
     flex-direction: column;
-    flex: 1;
+    flex: 0 0 auto;
     max-width: 50%;
 }
 
@@ -432,8 +432,8 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     display: flex;
     align-items: center;
     gap: 15px;
-    flex: 1;
-    justify-content: flex-start;
+    flex: 0 0 auto;
+    justify-content: center;
 }
 
 .sticky-price-container {
@@ -571,7 +571,19 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
     }
     
     .sticky-product-info {
-        max-width: 40%;
+        max-width: 35%;
+        margin-left: 16px;
+        margin-right: 16px;
+        align-items: flex-end;
+        text-align: right;
+    }
+
+    .sticky-product-actions {
+        justify-content: center;
+    }
+
+    .sticky-product-container {
+        justify-content: center;
     }
 }
 

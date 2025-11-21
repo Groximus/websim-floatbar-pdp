@@ -1,0 +1,45 @@
+/* ... existing code ... */
+.sticky-product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    max-width: 50%;
+}
+/* ... existing code ... */
+.sticky-product-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 0 0 auto;
+    justify-content: center;
+}
+/* ... existing code ... */
+@media (min-width: 769px) {
+    .sticky-product-image {
+        display: block;
+    }
+    
+    .sticky-product-info {
+        max-width: 35%;
+        margin-left: 16px;
+        margin-right: 16px;
+        align-items: flex-end;
+        text-align: right;
+    }
+
+    .sticky-product-actions {
+        justify-content: center;
+    }
+
+    .sticky-product-container {
+        justify-content: center;
+    }
+}
+/* ... existing code ... */
+@media (min-width: 769px) {
+    .mobile-sticky-product-container {
+        display: none !important;
+    }
+}
+/* ... existing code ... */
+
