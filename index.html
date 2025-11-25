@@ -347,7 +347,7 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
       btn_m_envio.addEventListener("click", ()=>{
         container_modal.classList.remove('ocultar');
 
-        titulo_header.innerHTML = "M&#233;todos de env&#277;o";
+        titulo_header.innerHTML = "M&#233;todos de env&#237;o";
         class_link_modal.innerHTML= "Ir a calculador de envios";
         class_link_modal.href= "https://www.centraloeste.com.ar/envios";
         class_img_modal.src = isMobile ? mobileImages.envio : desktopImages.envio;
@@ -1565,8 +1565,14 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             el.style.color = textColor;
         };
 
-        // -50%/-60%/-70%/-80% 2da unidad → green pill style
-        if (/-(50|60|70|80)%\s*2DA UNIDAD/.test(text)) {
+        // NEW: explicit styles for "-80% 2da unidad", "-70% 2da unidad", "-60% 2da unidad", "-50% 2da unidad"
+        const rawLower = el.textContent.trim().toLowerCase();
+        if ([
+            '-80% 2da unidad',
+            '-70% 2da unidad',
+            '-60% 2da unidad',
+            '-50% 2da unidad'
+        ].includes(rawLower)) {
             el.style.border = '2px solid #FFFFFF';
             el.style.backgroundColor = '#64AE53';
             el.style.fontWeight = '600';
@@ -1578,6 +1584,30 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         // 2x1, 3x2, 4x3, 5x4
         if (['2X1', '3X2', '4X3', '5X4'].includes(keyText)) {
             setStyle('#EC2E30', '#FFEB3BF2', '#EC2E30');
+            return;
+        }
+
+        // 70%, 65%, 60%, 55%, 50%
+        if (['70%', '65%', '60%', '55%', '50%'].includes(keyText)) {
+            setStyle('#FFFFFF', '#EC2E30', '#FFFFFF');
+            return;
+        }
+
+        // 45%, 40%
+        if (['45%', '40%'].includes(keyText)) {
+            setStyle('#FFFFFF', '#AF53A2', '#FFFFFF');
+            return;
+        }
+
+        // 35%, 30%
+        if (['35%', '30%'].includes(keyText)) {
+            setStyle('#FFFFFF', '#F49F0A', '#FFFFFF');
+            return;
+        }
+
+        // 25%, 20%, 15%, 10%, 5%
+        if (['25%', '20%', '15%', '10%', '5%'].includes(keyText)) {
+            setStyle('#FFFFFF', '#20AFE4', '#FFFFFF');
             return;
         }
 
