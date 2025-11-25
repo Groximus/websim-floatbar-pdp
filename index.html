@@ -1558,10 +1558,10 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         el.style.color = '';
 
         const setStyle = (borderColor, bgColor, textColor) => {
-            el.style.border = `2px solid ${borderColor}`;
+            el.style.border = `1px solid ${borderColor}`;
             el.style.backgroundColor = bgColor;
             el.style.fontWeight = '600';
-            el.style.borderRadius = '2rem';
+            el.style.borderRadius = '6px';
             el.style.color = textColor;
         };
 
@@ -1573,10 +1573,10 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
             '-60% 2da unidad',
             '-50% 2da unidad'
         ].includes(rawLower)) {
-            el.style.border = '2px solid #FFFFFF';
+            el.style.border = '1px solid #FFFFFF';
             el.style.backgroundColor = '#64AE53';
             el.style.fontWeight = '600';
-            el.style.borderRadius = '2rem';
+            el.style.borderRadius = '6px';
             el.style.color = '#FFFFFF';
             return;
         }
@@ -1614,10 +1614,10 @@ margin-top:15px}</style><div class="fotorama-item fotorama fotorama1753382223993
         // 2da50, 2da60, 2da70, 2da80
         if (['2DA50', '2DA60', '2DA70', '2DA80'].includes(keyText)) {
             // Explicit styles for 2da50, 2da60, 2da70, 2da80
-            el.style.border = '2px solid #FFFFFF';
+            el.style.border = '1px solid #FFFFFF';
             el.style.backgroundColor = '#64AE53';
             el.style.fontWeight = '600';
-            el.style.borderRadius = '2rem';
+            el.style.borderRadius = '6px';
             el.style.color = '#FFFFFF';
             return;
         }
